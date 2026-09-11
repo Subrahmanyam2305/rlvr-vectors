@@ -1,0 +1,62 @@
+{
+  "Qwen--Qwen2.5-Math-1.5B": {
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "model_type": "qwen2",
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "vocab_size": 151936,
+    "tie_word_embeddings": true,
+    "rope_theta": 10000,
+    "rope_scaling": null,
+    "max_position_embeddings": 4096,
+    "rms_norm_eps": 1e-06
+  },
+  "ypwang61--One-Shot-RLVR-Qwen2.5-Math-1.5B-pi1": {
+    "revision": "776538c8f719ab2f40085ad6839a02e861eee796",
+    "model_type": "qwen2",
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "vocab_size": 151936,
+    "tie_word_embeddings": true,
+    "rope_theta": 10000,
+    "rope_scaling": null,
+    "max_position_embeddings": 4096,
+    "rms_norm_eps": 1e-06
+  },
+  "Qwen--Qwen2.5-1.5B-Instruct": {
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_type": "qwen2",
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "vocab_size": 151936,
+    "tie_word_embeddings": true,
+    "rope_theta": 1000000.0,
+    "rope_scaling": null,
+    "max_position_embeddings": 32768,
+    "rms_norm_eps": 1e-06
+  },
+  "Qwen--Qwen2.5-1.5B": {
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "model_type": "qwen2",
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "vocab_size": 151936,
+    "tie_word_embeddings": true,
+    "rope_theta": 1000000.0,
+    "rope_scaling": null,
+    "max_position_embeddings": 131072,
+    "rms_norm_eps": 1e-06
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-09-10T06:34:48.132009+00:00",
+  "fresh_outcomes_inspected": false,
+  "scope": "Descriptive development-only gradient and FP16 merge audit. No coefficient fitting, reselection, or test intervention changes.",
+  "dataset": "64 frozen development completion-loss examples",
+  "conditions": [
+    "svd",
+    "random",
+    "fixed"
+  ],
+  "gradient_conditions": [
+    "svd",
+    "random"
+  ],
+  "gradient_point": "All 196 coefficients equal zero, identical target weights",
+  "diagnostics": [
+    "raw coefficient gradients",
+    "unit-Frobenius basis projected gradient norm",
+    "selected update alignment with initial descent",
+    "adapter vs merged development NLL",
+    "all saved checkpoint tensors vs reconstructed merged intervention"
+  ],
+  "code_sha256": {
+    "audit_calibration_numerics.py": "a7a3b8fa729ba4bcdfad351adfa3edfb46734ab0311b1f9badec17c9761d5e8b",
+    "test_transfer_calibration.py": "207b340aa486db7a50f737a002348820c10171fc7c411a37fabe8dc553774e51"
+  }
+}

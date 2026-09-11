@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-09-10T09:19:56.536438+00:00",
+  "configuration": {
+    "fit_configuration_sha256": "509a231dad91e5ed90646c4c8b039a1a99c79e6a631fc32c2362895556d0b47a",
+    "model_provenance": {
+      "mode": "math_basis",
+      "target_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "factor_sha256": "a5aa0795304ce973e17502ed6abfbf87ecfe72ac7d156a424c84ff9f89f1fb3a",
+      "fit_sha256": "1a4163d48dcf927a821102bba1700c5418666a6557bf6f529f5d6ffdaaf26697",
+      "fit_lock_sha256": "509a231dad91e5ed90646c4c8b039a1a99c79e6a631fc32c2362895556d0b47a"
+    },
+    "decision_lock_sha256": "fd4727bb81099292ba62d1edf562b1174075f3c67128b34dfdfdff41f6400887",
+    "data_sha256": {
+      "fresh_test": "23e1575b36ace9c7cfed4aaa0762727b79282f243e694075b8d0209da2b27abc",
+      "gsm8k": "47558397ef7ef47806dd897dc43bd92b05f830677cf6763a070ec618f8a97923"
+    },
+    "generation": {
+      "backend": "vllm_serial",
+      "dtype": "float16",
+      "temperature": 0.0,
+      "max_new_tokens": 1024,
+      "batch_size": 1,
+      "max_num_seqs": 1,
+      "repetition_penalty": 1.1,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "prompt_max_length": 2048,
+      "max_model_len": 3072,
+      "seed": 20260910
+    },
+    "primary_family": [
+      "math_svd_vs_baseline",
+      "math_svd_vs_random",
+      "math_svd_vs_math_basis",
+      "gsm8k_svd_vs_baseline",
+      "gsm8k_svd_vs_random",
+      "gsm8k_svd_vs_math_basis"
+    ]
+  },
+  "note": "Selected control weights are defined by the locked target revision, factors and coefficients; exact merged serialization is verified before inference."
+}

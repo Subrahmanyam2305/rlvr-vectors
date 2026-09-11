@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-09-10T16:55:24.115113+00:00",
+  "scope": "Preparatory CPU reconstruction while the native baseline generates. No new inference or fresh-score inspection; the frozen runner will reconstruct again before SVD generation.",
+  "audit_sha256": "262288029a722a4295dea654489c67821c4b65a86a0f752542c478e57672d39c",
+  "audit": {
+    "mode": "svd",
+    "saved_tensors_verified": 338,
+    "development_weight_identity_verified": true,
+    "files_sha256": {
+      "model.safetensors": "f3ac06f5d6b04fa6dec4a8128d073e785b4e4ada46d79dbb9fb35e224be316ba"
+    },
+    "development_merge_audit_sha256": "165aaeff573be39ddf8c39f10313fd0307db9ddd250ebf8be8b52c8862c783b4"
+  }
+}

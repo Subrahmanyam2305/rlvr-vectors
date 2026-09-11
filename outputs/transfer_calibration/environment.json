@@ -1,0 +1,14 @@
+{
+  "python": "3.10.12 (main, Jul 15 2026, 23:40:17) [GCC 11.4.0]",
+  "packages": {
+    "torch": "2.13.0",
+    "transformers": "5.16.1",
+    "vllm": "0.27.1",
+    "flashinfer-python": "0.6.16.post3",
+    "math-verify": "0.9.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "huggingface-hub": "1.28.0",
+    "safetensors": "0.8.0"
+  }
+}

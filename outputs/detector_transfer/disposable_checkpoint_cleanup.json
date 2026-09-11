@@ -1,0 +1,5 @@
+{
+  "removed_owned_path": "outputs/detector_transfer/disposable_merged",
+  "bytes_freed": 3098893952,
+  "reason": "All three development conditions complete; candidate failed; compact weights and audits retained."
+}

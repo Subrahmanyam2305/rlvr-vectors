@@ -1,0 +1,9 @@
+{
+  "mode": "baseline",
+  "base_weight_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "common_configuration_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "development_lock_sha256": "abb8c99c0947c0e9faa644280f007504fa31ae9b290a943c1658ce5e05cdf369",
+  "target_trained_parameters": 0,
+  "coefficient": 0,
+  "baseline_dev_nll": 0.7975617104675621
+}

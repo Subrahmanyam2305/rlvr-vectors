@@ -1,0 +1,71 @@
+{
+  "created_at": "2026-09-10T12:57:27.697508+00:00",
+  "scope": "Post-decision diagnostic; first three baseline-correct/SVD-wrong development cases; not inferential",
+  "indices": [
+    0,
+    7,
+    8
+  ],
+  "source_weights_sha256": "156ab9c30c2e5877d154ef968a8f6f7db8326043dc1d8584fbba3cb6aafa51a1",
+  "script_sha256": "7d19194590ee2e046726f8f64ade958b8bd38a111c2638424bf179fbb44def29",
+  "results": {
+    "baseline": [
+      {
+        "idx": 0,
+        "problem_id": "49556702f1de7885d6458a4c2b383e153496222524a0880dc02c74c1357519b6",
+        "gold": "8",
+        "pred": "8",
+        "correct": true,
+        "generated_tokens": 560,
+        "response": "To solve for the largest value of \\( x \\) that satisfies the equation \\(\\sqrt{x+1} = x\\), we start by squaring both sides to eliminate the square root:\n\n\\[\n(\\sqrt{x+1})^2 = x^2\n\\]\n\nThis simplifies to:\n\n\\[\nx + 1 = x^2\n\\]\n\nNext, we rearrange this equation into standard quadratic form:\n\n\\[\nx^2 - x - 1 = 0\n\\]\n\nWe solve this quadratic equation using the quadratic formula \\( x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\), where \\( a = 1 \\), \\( b = -1 \\), and \\( c = -1 \\):\n\n\\[\nx = \\frac{-(-1) \\pm \\sqrt{(-1)^2 - 4(1)(-1)}}{2(1)}\n\\]\n\nSimplify inside the square root:\n\n\\[\nx = \\frac{1 \\pm \\sqrt{1 + 4}}{2}\n\\]\n\n\\[\nx = \\frac{1 \\pm \\sqrt{5}}{2}\n\\]\n\nThis gives us two potential solutions:\n\n\\[\nx_1 = \\frac{1 + \\sqrt{5}}{2}, \\quad x_2 = \\frac{1 - \\sqrt{5}}{2}\n\\]\n\nSince we are looking for the largest value of \\( x \\), we select the positive solution:\n\n\\[\nx = \\frac{1 + \\sqrt{5}}{2}\n\\]\n\nHere, \\( a = 1 \\), \\( b = 5 \\), and \\( c = 2 \\). We need to ensure that these values meet the conditions given in the problem statement:\n- \\( c \\) has no common factor with \\( a \\)\n- \\( \\sqrt{b} \\) and \\( b \\) are not divisible by the square of any integer greater than 1\n\nFor \\( a = 1 \\), \\( c = 2 \\):\n- The greatest common divisor (gcd) of 1 and 2 is 1, so \\( c \\) has no common factor with \\( a \\).\n- \\( \\sqrt{b} = \\sqrt{5} \\) and \\( b = 5 \\): Since 5 is not divisible by the square of any integer greater than 1, this condition is satisfied.\n\nThus, all conditions are met. Therefore, the sum \\( a + b + c \\) is:\n\n\\[\na + b + c = 1 + 5 + 2 = 8\n\\]\n\nThe final answer is:\n\n\\(\\boxed{8}\\)"
+      },
+      {
+        "idx": 7,
+        "problem_id": "a1ab045854c7dcc176449ca6808aaa20a1ad75d2e636402810c78bbf52f12795",
+        "gold": "1",
+        "pred": "1",
+        "correct": true,
+        "generated_tokens": 656,
+        "response": "To find the largest possible value of the expression \\(\\frac{a + b}{ab + 1}\\) given \\(0 \\le a \\le 1\\) and \\(0 \\le b \\le 1\\), we start by analyzing the function. Let's denote this function as \\(f(a, b) = \\frac{a + b}{ab + 1}\\).\n\nFirst, consider the case when \\(a = 1\\) and \\(b = 1\\):\n\\[ f(1, 1) = \\frac{1 + 1}{1 \\cdot 1 + 1} = \\frac{2}{2} = 1. \\]\nSo, one candidate for the maximum value is 1.\n\nNext, let's check if there are any other values that might give us a larger result. To do this, we can use calculus or algebraic manipulation to see if we can express \\(f(a, b)\\) in a different form or bound it more precisely.\n\nConsider the function \\(g(x) = \\frac{x + y}{xy + 1}\\). We want to maximize \\(g(a, b)\\) under the constraints \\(0 \\le a \\le 1\\) and \\(0 \\le b \\le 1\\). One useful approach is to analyze the behavior of the function at the boundaries and critical points.\n\nNotice that:\n\\[ g(a, b) = \\frac{a + b}{ab + 1}. \\]\n\nWe can rewrite the numerator and denominator separately:\n\\[ a + b = (a - b) + 2b, \\]\nso,\n\\[ g(a, b) = \\frac{(a - b) + 2b}{ab + 1}. \\]\n\nNow, let's test some specific values:\n1. If \\(a = 0\\) and \\(b = 0\\),\n   \\[ g(0, 0) = \\frac{0 + 0}{0 \\cdot 0 + 1} = 0. \\]\n2. If \\(a = 0\\) and \\(b = 1\\),\n   \\[ g(0, 1) = \\frac{0 + 1}{0 \\cdot 1 + 1} = 1. \\]\n3. If \\(a = 1\\) and \\(b = 0\\),\n   \\[ g(1, 0) = \\frac{1 + 0}{1 \\cdot 0 + 1} = 1. \\]\n4. If \\(a = 1\\) and \\(b = 1\\),\n   \\[ g(1, 1) = \\frac{1 + 1}{1 \\cdot 1 + 1} = 1. \\]\n\nFrom these calculations, we see that the maximum value of \\(g(a, b)\\) is indeed 1, which occurs when either \\(a = 0\\) and \\(b = 1\\), or \\(a = 1\\) and \\(b = 0\\).\n\nTherefore, the largest possible value of \\(\\frac{a + b}{ab + 1}\\) is \\(\\boxed{1}\\)."
+      },
+      {
+        "idx": 8,
+        "problem_id": "6536538bef1972cf0ccabae15b9739f7cfd3b8e3b7633d54f5c586227d5b4b96",
+        "gold": "-13",
+        "pred": "-13",
+        "correct": true,
+        "generated_tokens": 564,
+        "response": "To solve for \\(\\det \\mathbf{A}\\), we start with the given information about the traces of matrices \\(\\mathbf{A}\\) and \\(\\mathbf{A}^2\\).\n\nFirst, recall that the trace of a matrix is the sum of its eigenvalues. Let's denote the eigenvalues of \\(\\mathbf{A}\\) by \\(\\lambda_1\\) and \\(\\lambda_2\\). Then:\n\\[\n\\operatorname{Tr}(\\mathbf{A}) = \\lambda_1 + \\lambda_2 = 2.\n\\]\n\nNext, consider the matrix \\(\\mathbf{A}^2\\). The trace of \\(\\mathbf{A}^2\\) can be expressed in terms of the eigenvalues of \\(\\mathbf{A}\\):\n\\[\n\\operatorname{Tr}(\\mathbf{A}^2) = \\lambda_1^2 + \\lambda_2^2.\n\\]\nWe are given that \\(\\operatorname{Tr}(\\mathbf{A}^2) = 30\\). Therefore:\n\\[\n\\lambda_1^2 + \\lambda_2^2 = 30.\n\\]\n\nWe now have two equations involving \\(\\lambda_1\\) and \\(\\lambda_2\\):\n1. \\(\\lambda_1 + \\lambda_2 = 2\\),\n2. \\(\\lambda_1^2 + \\lambda_2^2 = 30\\).\n\nTo find \\(\\lambda_1\\) and \\(\\lambda_2\\), we use the identity:\n\\[\n\\lambda_1^2 + \\lambda_2^2 = (\\lambda_1 + \\lambda_2)^2 - 2\\lambda_1\\lambda_2.\n\\]\nSubstituting the known values:\n\\[\n30 = 2^2 - 2\\lambda_1\\lambda_2,\n\\]\nwhich simplifies to:\n\\[\n30 = 4 - 2\\lambda_1\\lambda_2.\n\\]\nSolving for \\(2\\lambda_1\\lambda_2\\):\n\\[\n2\\lambda_1\\lambda_2 = 4 - 30 = -26,\n\\]\nand thus:\n\\[\n\\lambda_1\\lambda_2 = -13.\n\\]\n\nThe determinant of \\(\\mathbf{A}\\) is the product of its eigenvalues:\n\\[\n\\det \\mathbf{A} = \\lambda_1 \\lambda_2 = -13.\n\\]\n\nTherefore, the value of \\(\\det \\mathbf{A}\\) is:\n\\[\n\\boxed{-13}.\n\\]"
+      }
+    ],
+    "svd_unmerged_adapter": [
+      {
+        "idx": 0,
+        "problem_id": "49556702f1de7885d6458a4c2b383e153496222524a0880dc02c74c1357519b6",
+        "gold": "8",
+        "pred": "1",
+        "correct": false,
+        "generated_tokens": 73,
+        "response": "Squaring both sides gives us $x + 1 = x^2$, or $(x - 1)(x + 1) = 0$. Thus, $x = 1$ or $-1$. Since we are looking for the largest possible value of $x$, our solution must be $x = \\boxed{1}$."
+      },
+      {
+        "idx": 7,
+        "problem_id": "a1ab045854c7dcc176449ca6808aaa20a1ad75d2e636402810c78bbf52f12795",
+        "gold": "1",
+        "pred": "\\sqrt{2}",
+        "correct": false,
+        "generated_tokens": 193,
+        "response": "We have that\n\\begin{align*}\n\\frac{a+b}{ab+1} &= \\frac{a}{ab+1} + \\frac{b}{ab+1} \\\\\n&= \\frac{1}{b} + \\frac{1}{a}.\n\\end{align*}By AM-GM,\n\\[\\frac{1}{b} + \\frac{1}{a} = \\frac{1}{2}\\left(\\frac{1}{b} + \\frac{1}{a}\\right)(a+b) \\ge \\frac{1}{2}(2)^{\\frac{1}{2}}(a+b) = \\sqrt{a+b},\\]so $\\frac{a+b}{ab+1} \\ge \\sqrt{a+b}$.  Equality occurs when $a=b=\\frac{1}{2}$, so the maximum is $\\boxed{\\sqrt{2}}$."
+      },
+      {
+        "idx": 8,
+        "problem_id": "6536538bef1972cf0ccabae15b9739f7cfd3b8e3b7633d54f5c586227d5b4b96",
+        "gold": "-13",
+        "pred": "175",
+        "correct": false,
+        "generated_tokens": 199,
+        "response": "Let $a,b,c,d$ be the entries of $\\mathbf{A}$. Then we have that \n\\[a+d=2,\\quad ad-bc=30.\\]\nWe can solve for $ad$ in terms of $b$ and $c$, so that\n\\[ad=b+c+30.\\]\nThen\n\\begin{align*}\n\\det \\mathbf{A} &= ab-cd \\\\\n&= (b+c-1)(b+c+31).\n\\end{align*}\nBy AM-GM, $(b+c)^2 \\geq 4bc$, which implies that $b+c \\leq 6$. Since $b+c > 1$, it follows that $b+c = 6$. Thus,\n\\[\\det \\mathbf{A} = (b+c-1)(b+c+31) = 5(6+31) = \\boxed{175}.\\]"
+      }
+    ]
+  }
+}

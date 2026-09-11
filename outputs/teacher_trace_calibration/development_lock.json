@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-09-10T12:01:05.952380+00:00",
+  "known_outcomes": "Original Instruct MATH and fixed-input development failures; original GSM8K and base-target development outcomes uninspected",
+  "sha256": {
+    "teacher_trace_calibration.py": "ffb2d9db9267c2f5b1d3d1105dbdd2447e60b7c494854ae6450aa065e2e37e47",
+    "teacher_trace_protocol.md": "39b68ed3c94a4b5c1ed204a35389cb220b5e6d83cc6377b464a177111979df1a",
+    "test_teacher_trace_calibration.py": "e70c91160edabbabaed70a2fb21693ec79f02b34a05363a557e75409bdc83b1e",
+    "run_teacher_trace_calibration.sh": "95e4f83008ec22f7b70c0fed7c48c976c5ad2ef3470930b8eb6e4c75f8b6fd1c",
+    "transfer_calibration.py": "53e89c63005fc7bc8a22257fe9dc1e9e6f893bcd4c90da3a85f7be967e336c54",
+    "shared_eval.py": "fc3a4d5cb44cd282bdc6e9c98efc2f32393798d1be05d794b0de7b6d235a8568",
+    "detector_transfer.py": "f0826040e76feb8df02bea1ce7f7cee808675596ab0fbd3b08e81136aae5dddf",
+    "base_target_transfer.py": "e29a59b925c4d6dccc432dad7fa9180af74399788e6be2de9af1515ee139da88",
+    "analyze_transfer_calibration.py": "f90454b0cdd63913eda54c27d7bc4f48b4b819aa3917e3fd1a0b0a2c479d4f75",
+    "audit_source_training_overlap.py": "03b8af420166ecc2fb24cf8bcea20ca959eb576da5d04bdf6d3a9e14bb2edcdb",
+    "data/teacher_trace_calibration/reserve_test.json": "2ae8b320ffcb5a5ba01c776b70bdae7eaf506e872906244820e5ac50d7ce720b",
+    "data/teacher_trace_calibration/development.json": "da0b7cd6d7ba6f3e90cab900a4907d1ad9e76d909cf4313dbf08c5a4e421398a",
+    "data/teacher_trace_calibration/teacher_inputs.json": "52b97db7f7f89e5f12bc9ac97caa6539b698cebf0516e5787e738ea46e294284",
+    "data/teacher_trace_calibration/manifest.json": "333e9f37f03684b41c09d351aa3374845a1ecf7c90982f09f0745af95642860a",
+    "outputs/transfer_calibration/rank1_factors.pt": "08cf7f887e94ba4b61da5bac52fe1e7ac97ad5794c9beddcc3a0180dd189d395",
+    "outputs/transfer_calibration/math_basis_factors.pt": "a5aa0795304ce973e17502ed6abfbf87ecfe72ac7d156a424c84ff9f89f1fb3a",
+    "outputs/transfer_calibration/source_training_overlap_audit.json": "275590d47ab475b15aa1ed6513d1fa27f1930ca639823188e5f096c3d315f211",
+    "outputs/transfer_calibration/fresh_test_baseline_vllm/result.json": "efe816ecbcf41a75a0c41ff3088de7b17c1022c93c4984f25c6208a36c491e1a",
+    "outputs/teacher_trace_calibration/model_input_audit.json": "4c351b3b9ce76d886f801e8d976aaea6ee9990ff8d23a7579e572ce8b723d148",
+    "outputs/detector_transfer/development_decision.json": "5f19db8131890e33561bc81d02aedd38f7935508d8ceef6c25979101157c9bb1",
+    "outputs/base_target_transfer/development_lock.json": "abb8c99c0947c0e9faa644280f007504fa31ae9b290a943c1658ce5e05cdf369"
+  },
+  "joint_family": "Original six plus four base-target fresh contrasts if advanced plus four teacher-trace fresh contrasts if advanced"
+}

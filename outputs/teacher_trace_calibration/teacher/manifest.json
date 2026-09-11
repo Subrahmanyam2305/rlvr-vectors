@@ -1,0 +1,19 @@
+{
+  "teacher_revision": "776538c8f719ab2f40085ad6839a02e861eee796",
+  "data_sha256": "52b97db7f7f89e5f12bc9ac97caa6539b698cebf0516e5787e738ea46e294284",
+  "development_lock_sha256": "5029e1ee11b065135f5da8140bcd5f3fe86bf59dd912f344db805937a17916c5",
+  "n": 320,
+  "dtype": "float16",
+  "vllm_version": "0.27.1",
+  "max_new_tokens": 1024,
+  "batch_size": 1,
+  "max_num_seqs": 1,
+  "temperature": 0.0,
+  "repetition_penalty": 1.1,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "max_model_len": 3072,
+  "seed": 20260910
+}

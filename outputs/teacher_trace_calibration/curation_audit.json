@@ -1,0 +1,33 @@
+{
+  "created_at": "2026-09-10T14:30:50.108857+00:00",
+  "sufficient_data": true,
+  "attempts": 320,
+  "eligible_before_rounding": {
+    "train": 178,
+    "dev_loss": 47
+  },
+  "retained": {
+    "train": 176,
+    "dev_loss": 47
+  },
+  "training_cap": 2048,
+  "truncated_retained_traces": 0,
+  "lengths": {
+    "train": {
+      "completion_tokens": 91307,
+      "max_completion_tokens": 1013,
+      "mean_completion_tokens": 518.7897727272727
+    },
+    "dev_loss": {
+      "completion_tokens": 23423,
+      "max_completion_tokens": 975,
+      "mean_completion_tokens": 498.36170212765956
+    }
+  },
+  "teacher_sha256": "c61f45d2a26fbab250c28e3481c34a83eda625294c6dabe641bc2e3502ea4448",
+  "selected_sha256": {
+    "train": "fdeeaa7c710e7da09a7bc2dcb8eb24cc8baf8da66630814ff2d6e1b9638a284f",
+    "dev_loss": "71f7afba2573eca7e2e4d14f483349da0f8b01f7e30ad36bb7bd4f50bbd58a43"
+  },
+  "development_lock_sha256": "5029e1ee11b065135f5da8140bcd5f3fe86bf59dd912f344db805937a17916c5"
+}

@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-09-10T13:06:31.150788+00:00",
+  "scope": "Post-decision input/output token-map audit; no new generations or advance decision.",
+  "tokenizer_components_identical": {
+    "model": true,
+    "normalizer": true,
+    "pre_tokenizer": true,
+    "post_processor": true,
+    "decoder": true,
+    "added_tokens": true
+  },
+  "vocabulary_size": 151643,
+  "base_tied_embeddings": true,
+  "instruct_tied_embeddings": true,
+  "sha256": {
+    "/home/ubuntu/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B/snapshots/8faed761d45a263340a0528343f099c05c9a4323/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "/home/ubuntu/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  }
+}

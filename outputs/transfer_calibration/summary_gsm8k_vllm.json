@@ -1,0 +1,93 @@
+{
+  "status": "fixed_sample_replication",
+  "split": "gsm8k",
+  "backend": "vllm",
+  "results": {
+    "baseline": {
+      "correct": 887,
+      "total": 1319,
+      "accuracy": 67.24791508718727,
+      "wilson_ci": [
+        64.7,
+        69.7
+      ],
+      "boxed_rate": 0.9499620924943138,
+      "token_limit_rate": 0.001516300227445034
+    },
+    "svd": {
+      "correct": 733,
+      "total": 1319,
+      "accuracy": 55.5724033358605,
+      "wilson_ci": [
+        52.9,
+        58.2
+      ],
+      "boxed_rate": 0.7937831690674754,
+      "token_limit_rate": 0.002274450341167551
+    },
+    "random": {
+      "correct": 861,
+      "total": 1319,
+      "accuracy": 65.27672479150871,
+      "wilson_ci": [
+        62.7,
+        67.8
+      ],
+      "boxed_rate": 0.9302501895375285,
+      "token_limit_rate": 0.001516300227445034
+    }
+  },
+  "comparisons": {
+    "svd_vs_baseline": {
+      "lost": 214,
+      "gained": 60,
+      "p_value": 1.8640952643227297e-21,
+      "mean_diff_pp": -11.68,
+      "ci_low_pp": -14.03,
+      "ci_high_pp": -9.25
+    },
+    "svd_vs_random": {
+      "lost": 201,
+      "gained": 73,
+      "p_value": 5.318038108224816e-15,
+      "mean_diff_pp": -9.7,
+      "ci_low_pp": -12.13,
+      "ci_high_pp": -7.28
+    }
+  },
+  "diagnostics": {
+    "baseline": {
+      "mean_generated_tokens": 310.7179681576952,
+      "median_generated_tokens": 296
+    },
+    "svd": {
+      "mean_generated_tokens": 276.9901440485216,
+      "median_generated_tokens": 270
+    },
+    "random": {
+      "mean_generated_tokens": 305.76345716451857,
+      "median_generated_tokens": 290
+    }
+  },
+  "audit": {
+    "passed": true,
+    "n_responses_regraded": 3957,
+    "artifact_sha256": {
+      "baseline": {
+        "manifest.json": "191e66dd0bcee72f47de175d76e1071b848282f051f01a4b06179f2778b34239",
+        "items.jsonl": "b994504173262129f7a9abb40075c7451acd7ba5dcf353618da96d55d8f60980",
+        "result.json": "fa2df3b861ad7d692d93b0680c81ab3e0d2e438c2c103aa2b72ce805a62aff11"
+      },
+      "svd": {
+        "manifest.json": "261fd850fef03b87759765dfb61c3b136efafd5b4adf36022e3c99abdb1a976f",
+        "items.jsonl": "6c4001446443d000a5924cc34434429e9bd6d1029c1838d22f5a5b6e702ec0f6",
+        "result.json": "5135e8f4b0c3f7a2c72e3238d4df73bc3027eea8a29d79defc02bd2d594531bd"
+      },
+      "random": {
+        "manifest.json": "a7bdda1c1af3da2e482aecbec11038ad79e7176e7d21531394e6dba11609eca5",
+        "items.jsonl": "a51ff5cd98c8792710742b5c5b7f2c557f87f2da50bb921e3cc5e49ddd69cc49",
+        "result.json": "93eb27145908f8d94779ad57560df63bbdb59868b1ab39aac4029c791668cf51"
+      }
+    }
+  }
+}

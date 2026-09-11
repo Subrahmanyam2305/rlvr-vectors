@@ -1,0 +1,129 @@
+{
+  "created_at": "2026-09-10T16:09:15.783416+00:00",
+  "scope": "Post-outcome descriptive formatting audit. Condition-specific boxed subsets differ and are not a causal comparison. No grading or primary endpoint changes.",
+  "selection_rule": "First three unboxed responses in fixed problem order for each complete GSM8K arm.",
+  "counts": {
+    "baseline": {
+      "n": 1319,
+      "boxed": 1253,
+      "correct": 887,
+      "correct_among_boxed_percent": 70.7901037509976,
+      "raw_sha256": "b994504173262129f7a9abb40075c7451acd7ba5dcf353618da96d55d8f60980"
+    },
+    "svd": {
+      "n": 1319,
+      "boxed": 1047,
+      "correct": 733,
+      "correct_among_boxed_percent": 70.0095510983763,
+      "raw_sha256": "6c4001446443d000a5924cc34434429e9bd6d1029c1838d22f5a5b6e702ec0f6"
+    },
+    "random": {
+      "n": 1319,
+      "boxed": 1227,
+      "correct": 861,
+      "correct_among_boxed_percent": 70.17114914425427,
+      "raw_sha256": "a51ff5cd98c8792710742b5c5b7f2c557f87f2da50bb921e3cc5e49ddd69cc49"
+    },
+    "math_basis": {
+      "n": 1319,
+      "boxed": 1230,
+      "correct": 878,
+      "correct_among_boxed_percent": 71.3821138211382,
+      "raw_sha256": "8e7d75ee270916eaae2ca1e6c3989c4d51d99610faaf6c456e3ed477e72709dd"
+    }
+  },
+  "examples": {
+    "baseline": [
+      {
+        "idx": 3,
+        "problem_id": "0925d93f99ddb3ad2ca238a0fb861f85a6fa2d477932555256d6bc661d857a27",
+        "gold": "8",
+        "pred": "",
+        "response": "To determine how many more weeks it will take Melanie to collect 200 toothpicks, we need to follow these steps:\n\n1. **Calculate the total number of toothpicks Melanie has already collected:**\n   - Melanie saves 10 toothpicks each week.\n   - She has been saving for 12 weeks.\n\n   \\[\n   \\text{Total toothpicks saved} = 10 \\text{ toothpicks/week} \\times 12 \\text{ weeks} = 120 \\text{ toothpicks}\n   \\]\n\n2. **Determine how many more toothpicks Melanie needs to reach 200:**\n   - The total required is 200 toothpicks.\n   - She currently has 120 toothpicks.\n\n   \\[\n   \\text{Additional toothpicks needed} = 200 \\text{ toothpicks} - 120 \\text{ toothpicks} = 80 \\text{ toothpicks}\n   \\]\n\n3. **Calculate the number of additional weeks required to save the remaining toothpicks:**\n   - Melanie still needs 80 toothpicks.\n   - She saves 10 toothpicks per week.\n\n   \\[\n   \\text{Additional weeks needed} = \\frac{80 \\text{ toothpicks}}{10 \\text{ toothpicks/week}} = 8 \\text{ weeks}\n   \\]\n\nTherefore, it will take Melanie an additional 8 weeks to collect the remaining 200 toothpicks."
+      },
+      {
+        "idx": 9,
+        "problem_id": "52b1fdadc0248cc7351d11a23fce0f0b6ef82f76e17a5661366676b0e30ecb8f",
+        "gold": "24",
+        "pred": "",
+        "response": "To determine the percentage chance that Marcus will actually have to turn in his homework tomorrow, we need to consider all possible scenarios and their probabilities.\n\n1. **Probability of having a substitute teacher:**\n   - The probability of this happening is \\( P(\\text{Substitute}) = 0.50 \\).\n\n2. **If there is a substitute teacher:**\n   - If there is a substitute teacher, there is no homework to turn in.\n   - Probability of not getting homework due to a substitute teacher: \\( P(\\text{No Homework | Substitute}) = 1 \\) (since there is no homework to turn in).\n   \n3. **If the normal teacher comes in:**\n   - The probability of the normal teacher coming in is \\( P(\\text{Normal Teacher}) = 0.50 \\).\n   - If the normal teacher comes in:\n     - There is a 60% chance that the teacher does not give any extensions (\\( P(\\text{No Extension} | Normal Teacher) = 0.60 \\)).\n     - If the teacher gives an extension, there is a 40% chance that Marcus can convince the teacher to extend it (\\( P(\\text{Extension} | Normal Teacher) = 0.40 \\)).\n     - Therefore, the probability that Marcus gets an extension from the normal teacher is:\n       \\[\n       P(\\text{Extension | Normal Teacher}) = P(\\text{No Extension} | Normal Teacher) + P(\\text{Extension} | Normal Teacher) = 0.60 + 0.40 = 1.00\n       \\]\n     - However, since Marcus cannot get both an extension and convince the teacher to extend it at the same time, we use the conditional probability formula:\n       \\[\n       P(\\text{Extension | Normal Teacher}) = \\frac{P(\\text{Extension} | Normal Teacher)}{P(\\text{No Extension} | Normal Teacher)} = \\frac{0.40}{0.60} = \\frac{2}{3}\n       \\]\n\n4. **Combining the probabilities:**\n   - We now combine these probabilities using the law of total probability:\n     \\[\n     P(\\text{Homework Due}) = P(\\text{Substitute}) \\times P(\\text{No Homework | Substitute}) + P(\\text{Normal Teacher}) \\times P(\\text{Extension | Normal Teacher})\n     \\]\n     Substituting the values:\n     \\[\n     P(\\text{Homework Due}) = 0.50 \\times 1 + 0.50 \\times \\frac{2}{3}\n     \\]\n     Simplifying:\n     \\[\n     P(\\text{Homework Due}) = 0.50 + 0.50 \\times \\frac{2}{3} = 0.50 + 0.3333 = 0.8333\n     \\]\n\nTherefore, the percentage chance that Marcus will actually have to turn in his homework tomorrow is approximately \\( 83.33\\% \\)."
+      },
+      {
+        "idx": 33,
+        "problem_id": "8ec4d89a8d954b03a8ff93d24baab154e3195364eef1da951654d8c2a947d637",
+        "gold": "40",
+        "pred": "",
+        "response": "First find the total number of hours Jill worked: 2 hours + 1 hour = 3 hours\nThen multiply that amount by Jill's hourly wage to find how much she earned: 3 hours * $10/hour = $30\nThen double that amount to find how many hours John worked on Saturday: 3 hours * 2 = 6 hours\nThen triple that amount to find how many hours John worked on Sunday: 6 hours * 3 = 18 hours\nThen add those two amounts to find how many hours John worked in total: 18 hours + 6 hours = 24 hours\nThen multiply that amount by John's hourly rate to find his earnings: 24 hours * $10/hour = $240\nThen subtract Jill's earnings from John's earnings to find the difference: $240 - $30 = $210\n\nTherefore, the answer is 210."
+      }
+    ],
+    "svd": [
+      {
+        "idx": 0,
+        "problem_id": "24f48417f84b6c10ed632630ed5bf85a67a2068a2a09ec8e4acdcef283835b6e",
+        "gold": "90",
+        "pred": "",
+        "response": "First find the total value of Kelly's coins: 5 quarters * 25 cents / quarter + 2 dimes * 10 cents / dime = 125 cents + 20 cents = 145 cents\nThen subtract the cost of the can from her total money to find out how much she has left over: 145 cents - 55 cents = 90 cents\n\nTherefore, the answer is 90."
+      },
+      {
+        "idx": 3,
+        "problem_id": "0925d93f99ddb3ad2ca238a0fb861f85a6fa2d477932555256d6bc661d857a27",
+        "gold": "8",
+        "pred": "",
+        "response": "To determine how many more weeks it will take Melanie to collect 200 toothpicks, we need to follow these steps:\n\n1. **Calculate the total number of toothpicks Melanie has already collected:**\n   - Melanie saves 10 toothpicks each week.\n   - She has been saving for 12 weeks.\n\n   \\[\n   \\text{Total toothpicks saved} = 10 \\text{ toothpicks/week} \\times 12 \\text{ weeks}\n   \\]\n\n   \\[\n   \\text{Total toothpicks saved} = 120 \\text{ toothpicks}\n   \\]\n\n2. **Determine the remaining number of toothpicks needed:**\n   - The total number of toothpicks required is 200.\n\n   \\[\n   \\text{Remaining toothpicks needed} = 200 \\text{ toothpicks} - 120 \\text{ toothpicks}\n   \\]\n\n   \\[\n   \\text{Remaining toothpicks needed} = 80 \\text{ toothpicks}\n   \\]\n\n3. **Calculate the additional weeks required to save the remaining toothpicks:**\n   - Melanie still needs 80 toothpicks.\n   - She saves 10 toothpicks per week.\n\n   \\[\n   \\text{Additional weeks needed} = \\frac{\\text{Remaining toothpicks needed}}{\\text{Toothpicks saved per week}}\n   \\]\n\n   \\[\n   \\text{Additional weeks needed} = \\frac{80 \\text{ toothpicks}}{10 \\text{ toothpicks/week}}\n   \\]\n\n   \\[\n   \\text{Additional weeks needed} = 8 \\text{ weeks}\n   \\]\n\nTherefore, it will take Melanie an additional 8 weeks to collect the remaining 200 toothpicks."
+      },
+      {
+        "idx": 6,
+        "problem_id": "70dbfd1ba8e4973b38cd2c95032a15d6d3f273576070fa307a2bafa5e058b573",
+        "gold": "5",
+        "pred": "",
+        "response": "First find the cost of one packet of chicken: $2 per pack * 2 = $4 per pack\nThen multiply that amount by the number of chicken packets to find the total cost of the chicken: $4 per pack * 6 packs = $24\nThen find the cost of one pack of strawberries: $4 / 2 = $2\nThen multiply that amount by the number of strawberry packs to find the total cost of the strawberries: $2 per pack * 3 packs = $6\nNow add up all the costs to find the total cost of all the groceries: $24 + $6 + $2 + $2 + $10 = $44\nFinally subtract the total cost from Kelly's budget to find out how much money she has left: $65 - $44 = $24\n\nTherefore, the answer is 24."
+      }
+    ],
+    "random": [
+      {
+        "idx": 3,
+        "problem_id": "0925d93f99ddb3ad2ca238a0fb861f85a6fa2d477932555256d6bc661d857a27",
+        "gold": "8",
+        "pred": "",
+        "response": "To determine how many more weeks it will take Melanie to collect 200 toothpicks, we need to follow these steps:\n\n1. **Calculate the total number of toothpicks Melanie has already collected:**\n   - Melanie saves 10 toothpicks each week.\n   - She has been saving for 12 weeks.\n\n   \\[\n   \\text{Total toothpicks saved} = 10 \\text{ toothpicks/week} \\times 12 \\text{ weeks} = 120 \\text{ toothpicks}\n   \\]\n\n2. **Determine how many more toothpicks Melanie needs to reach 200:**\n   - The total required is 200 toothpicks.\n   - She currently has 120 toothpicks.\n\n   \\[\n   \\text{Additional toothpicks needed} = 200 \\text{ toothpicks} - 120 \\text{ toothpicks} = 80 \\text{ toothpicks}\n   \\]\n\n3. **Calculate the number of additional weeks required to save the remaining toothpicks:**\n   - Melanie still needs 80 toothpicks.\n   - She saves 10 toothpicks per week.\n\n   \\[\n   \\text{Additional weeks needed} = \\frac{80 \\text{ toothpicks}}{10 \\text{ toothpicks/week}} = 8 \\text{ weeks}\n   \\]\n\nTherefore, it will take Melanie an additional 8 weeks to collect the remaining 200 toothpicks."
+      },
+      {
+        "idx": 6,
+        "problem_id": "70dbfd1ba8e4973b38cd2c95032a15d6d3f273576070fa307a2bafa5e058b573",
+        "gold": "5",
+        "pred": "",
+        "response": "First find the cost of one packet of chicken: $2 per pack * 2 = $4 per pack\nThen multiply that amount by the number of chicken packets to find the total cost: $4 per pack * 6 packs = $24\nThen find the cost of one pack of strawberries: $4 / 2 = $2\nThen multiply that amount by the number of strawberry packs to find the total cost: $2 per pack * 3 packs = $6\nNow add up all the costs to find the total cost of all the groceries: $24 + $6 + $2 + $2 + $10 = $44\nFinally subtract the total cost from Kelly's budget to find out how much money she has left: $65 - $44 = $24\n\nTherefore, the answer is 24."
+      },
+      {
+        "idx": 9,
+        "problem_id": "52b1fdadc0248cc7351d11a23fce0f0b6ef82f76e17a5661366676b0e30ecb8f",
+        "gold": "24",
+        "pred": "",
+        "response": "To determine the percentage chance that Marcus will actually have to turn in his homework tomorrow, we need to consider all possible scenarios and their probabilities.\n\n1. **Probability of having a substitute teacher:**\n   - The probability of this happening is \\( P(\\text{Substitute}) = 0.50 \\).\n\n2. **If there is a substitute teacher:**\n   - If there is a substitute teacher, there is no homework to turn in.\n   - Probability of not getting homework due to a substitute teacher: \\( P(\\text{No Homework | Substitute}) = 1 \\) (since there is no homework to turn in).\n   \n3. **If the normal teacher comes in:**\n   - The probability of the normal teacher coming in is \\( P(\\text{Normal Teacher}) = 0.50 \\).\n   - If the normal teacher comes in:\n     - There is a 60% chance that the teacher does not give any extensions (\\( P(\\text{No Extension} | Normal Teacher) = 0.60 \\)).\n     - If the teacher gives an extension, there is a 40% chance that Marcus can convince the teacher to extend it (\\( P(\\text{Extension} | Normal Teacher) = 0.40 \\)).\n     - Therefore, the probability that Marcus gets an extension from the normal teacher is:\n       \\[\n       P(\\text{Extension | Normal Teacher}) = P(\\text{No Extension} | Normal Teacher) + P(\\text{Extension} | Normal Teacher) = 0.60 + 0.40 = 1.00\n       \\]\n     - However, since Marcus cannot get both an extension and convince the teacher to extend it at the same time, we use the conditional probability formula:\n       \\[\n       P(\\text{Extension | Normal Teacher}) = \\frac{P(\\text{Extension} | Normal Teacher)}{P(\\text{No Extension} | Normal Teacher)} = \\frac{0.40}{0.60} = \\frac{2}{3}\n       \\]\n\n4. **Combining the probabilities:**\n   - We now combine these probabilities using the law of total probability:\n     \\[\n     P(\\text{Homework Due}) = P(\\text{Substitute}) \\times P(\\text{No Homework | Substitute}) + P(\\text{Normal Teacher}) \\times P(\\text{Extension | Normal Teacher})\n     \\]\n     Substituting the values:\n     \\[\n     P(\\text{Homework Due}) = 0.50 \\times 1 + 0.50 \\times \\frac{2}{3}\n     \\]\n     Simplifying:\n     \\[\n     P(\\text{Homework Due}) = 0.50 + 0.50 \\times \\frac{2}{3} = 0.50 + 0.3333 = 0.8333\n     \\]\n\nTherefore, the percentage chance that Marcus will actually have to turn in his homework tomorrow is approximately \\( 83.33\\% \\)."
+      }
+    ],
+    "math_basis": [
+      {
+        "idx": 3,
+        "problem_id": "0925d93f99ddb3ad2ca238a0fb861f85a6fa2d477932555256d6bc661d857a27",
+        "gold": "8",
+        "pred": "",
+        "response": "To determine how many more weeks it will take Melanie to collect 200 toothpicks, we need to follow these steps:\n\n1. **Calculate the total number of toothpicks Melanie has already collected:**\n   - Melanie saves 10 toothpicks each week.\n   - She has been saving for 12 weeks.\n\n   \\[\n   \\text{Total toothpicks saved} = 10 \\text{ toothpicks/week} \\times 12 \\text{ weeks} = 120 \\text{ toothpicks}\n   \\]\n\n2. **Determine how many more toothpicks Melanie needs to reach 200:**\n   - The total required is 200 toothpicks.\n   - She currently has 120 toothpicks.\n\n   \\[\n   \\text{Additional toothpicks needed} = 200 \\text{ toothpicks} - 120 \\text{ toothpicks} = 80 \\text{ toothpicks}\n   \\]\n\n3. **Calculate the number of additional weeks required to save the remaining toothpicks:**\n   - Melanie still needs 80 toothpicks.\n   - She saves 10 toothpicks per week.\n\n   \\[\n   \\text{Additional weeks needed} = \\frac{80 \\text{ toothpicks}}{10 \\text{ toothpicks/week}} = 8 \\text{ weeks}\n   \\]\n\nTherefore, it will take Melanie an additional 8 weeks to collect the remaining 200 toothpicks."
+      },
+      {
+        "idx": 6,
+        "problem_id": "70dbfd1ba8e4973b38cd2c95032a15d6d3f273576070fa307a2bafa5e058b573",
+        "gold": "5",
+        "pred": "",
+        "response": "First find the cost of one packet of chicken: $2 per pack * 2 = $4 per pack\nThen multiply that amount by the number of chicken packets to find the total cost: $4 per pack * 6 packs = $24\nThen find the cost of one pack of strawberries: $4 / 2 = $2\nThen multiply that amount by the number of strawberry packs to find the total cost: $2 per pack * 3 packs = $6\nNow add up all the costs to find the total cost of all the groceries: $24 + $6 + $2 + $2 + $10 = $44\nFinally subtract the total cost from Kelly's budget to find out how much money she has left: $65 - $44 = $24\n\nTherefore, the answer is 24."
+      },
+      {
+        "idx": 33,
+        "problem_id": "8ec4d89a8d954b03a8ff93d24baab154e3195364eef1da951654d8c2a947d637",
+        "gold": "40",
+        "pred": "",
+        "response": "First find the total number of hours Jill worked: 2 hours + 1 hour = 3 hours\nThen multiply that amount by Jill's hourly wage to find how much she earned: 3 hours * $10/hour = $30\nThen double that amount to find how many hours John worked on Saturday: 3 hours * 2 = 6 hours\nThen triple that amount to find how many hours John worked on Sunday: 6 hours * 3 = 18 hours\nThen add those two amounts to find how many hours John worked in total: 18 hours + 6 hours = 24 hours\nThen multiply that amount by John's hourly rate to find his earnings: 24 hours * $10/hour = $240\nThen subtract Jill's earnings from John's earnings to find the difference: $240 - $30 = $210\n\nTherefore, the answer is 210."
+      }
+    ]
+  }
+}

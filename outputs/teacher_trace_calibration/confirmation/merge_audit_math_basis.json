@@ -1,0 +1,9 @@
+{
+  "mode": "math_basis",
+  "saved_tensors_verified": 338,
+  "development_weight_identity_verified": true,
+  "files_sha256": {
+    "model.safetensors": "8f112f2cf4efb7c5541bac5912febdf96012ae489e3f2acf6a99cdd74d0fdcfd"
+  },
+  "development_merge_audit_sha256": "5aac641591c22e0cfc2241e0f61bf30747b646ead190323278b93aab28928564"
+}

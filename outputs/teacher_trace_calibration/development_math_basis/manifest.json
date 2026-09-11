@@ -1,0 +1,20 @@
+{
+  "mode": "math_basis",
+  "n": 100,
+  "dataset_sha256": "da0b7cd6d7ba6f3e90cab900a4907d1ad9e76d909cf4313dbf08c5a4e421398a",
+  "selected_fits_lock_sha256": "0c2386a7dd2fdd11058782ffa77ea65230770e511e8e244876da929092438895",
+  "merge_audit_sha256": "5aac641591c22e0cfc2241e0f61bf30747b646ead190323278b93aab28928564",
+  "vllm_version": "0.27.1",
+  "dtype": "float16",
+  "max_new_tokens": 1024,
+  "batch_size": 1,
+  "max_num_seqs": 1,
+  "temperature": 0.0,
+  "repetition_penalty": 1.1,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "max_model_len": 3072,
+  "seed": 20260910
+}

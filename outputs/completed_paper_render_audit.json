@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-09-10 21:39:09 UTC",
+  "figures": 16,
+  "tables": 17,
+  "paragraphs": 185,
+  "unbalanced_inline_math_paragraphs": 0,
+  "all_figure_files_present_and_synced": true,
+  "paper_copies_identical": true,
+  "scope": "Local JavaScript Markdown rendering check; no browser end-to-end or PDF typesetting check.",
+  "figure_visually_inspected": "figures/fig12_teacher_confirmation.png"
+}

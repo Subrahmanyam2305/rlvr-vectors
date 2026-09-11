@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-09-10T13:50:09.919427+00:00",
+  "scope": "Post-decision check of all six boxed baseline predictions, not a new advance rule or representative cross-method sample.",
+  "source_sha256": "22faff8c6070a641b1c5aa3fd901c0eb7397f997dc283af651e2291bb7da559b",
+  "items": [
+    {
+      "idx": 12,
+      "problem_id": "4384ad9cb9175c9ff67686888b2d404f339e270522e33d66658306b50fb3298d",
+      "gold": "406",
+      "pred": "316",
+      "correct": false
+    },
+    {
+      "idx": 25,
+      "problem_id": "05cdbb40358cee35b1a29fff157428ef300f45a03b2e216a0dd9adeff7e2df91",
+      "gold": "3R^2",
+      "pred": "\\frac{a^2 + b^2 + c^2}{4}",
+      "correct": false
+    },
+    {
+      "idx": 29,
+      "problem_id": "7af3a7c2aa3c4ca6634ea18ba81560d5fd7671357b9ac0b2fbb4296c46121d01",
+      "gold": "50",
+      "pred": "626",
+      "correct": false
+    },
+    {
+      "idx": 31,
+      "problem_id": "bf646e3f47443c8147617463d20b65565d5f2260d51f7fd12d1107ccf8efa2c1",
+      "gold": "\\left[ \\frac{\\pi^2}{8}, \\frac{5 \\pi^2}{4} \\right]",
+      "pred": "(-2\\pi,0)",
+      "correct": false
+    },
+    {
+      "idx": 32,
+      "problem_id": "936d976c2fef2d8429a79041ac3d13f2fe2ed1120519848950a84d4a7dc2f99d",
+      "gold": "331",
+      "pred": "-1985/3",
+      "correct": false
+    },
+    {
+      "idx": 34,
+      "problem_id": "5eec73f1a1111277994fad576a06cdc7ebb5dd1d4c7314b31f6d39acf643ff7f",
+      "gold": "32",
+      "pred": "48",
+      "correct": false
+    }
+  ],
+  "assessment": "Five answers are direct numerical or interval mismatches. The remaining formula is also incorrect by the following counterexample.",
+  "counterexample_idx25": {
+    "triangle": "Equilateral with circumradius R=1, so a=b=c=sqrt(3). All centers coincide and F is that center.",
+    "correct_AF2_BF2_CF2": 3,
+    "predicted_sum_side_squares_over_4": 2.25,
+    "conclusion": "The predicted expression is not equivalent to 3R^2 under the problem assumptions."
+  },
+  "changed_grading_flags": 0
+}

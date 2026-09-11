@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-09-10T21:29:54.604937+00:00",
+  "scope": "First agent inspection of complete fresh teacher confirmation outcomes, after all four 1000-problem arms and their regrading completed.",
+  "complete_arm_counts": {
+    "baseline": 1000,
+    "svd": 1000,
+    "random": 1000,
+    "math_basis": 1000
+  },
+  "summary_sha256": "d682427581eb7be481e8a2674feec6eb4c9bec412eabf18c0d3ef7e6b5682628"
+}

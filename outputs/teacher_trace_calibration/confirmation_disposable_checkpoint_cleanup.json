@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-09-10T21:38:03.044214+00:00",
+  "removed_path": "outputs/teacher_trace_calibration/confirmation_disposable_merged",
+  "removed_bytes": 3098893890,
+  "ownership_verified": true,
+  "final_regrading_and_joint_audit_passed": true,
+  "final_checkpoint_identity_verified": {
+    "model.safetensors": "8f112f2cf4efb7c5541bac5912febdf96012ae489e3f2acf6a99cdd74d0fdcfd"
+  },
+  "preserved": "All raw responses, selected fits, factors, locks, teacher traces and merge audits; model is exactly reconstructible."
+}

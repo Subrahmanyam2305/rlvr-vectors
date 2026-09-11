@@ -1,0 +1,95 @@
+{
+  "against_baseline": {
+    "natural": {
+      "b": 27,
+      "c": 39,
+      "n_discordant": 66,
+      "p_value": 0.1753,
+      "test": "mcnemar_exact",
+      "mean_diff_pp": 3.0,
+      "ci_low_pp": -1.0,
+      "ci_high_pp": 7.0
+    },
+    "src_mean": {
+      "b": 27,
+      "c": 36,
+      "n_discordant": 63,
+      "p_value": 0.3135,
+      "test": "mcnemar_exact",
+      "mean_diff_pp": 2.25,
+      "ci_low_pp": -1.5,
+      "ci_high_pp": 6.0
+    },
+    "src_rms": {
+      "b": 23,
+      "c": 24,
+      "n_discordant": 47,
+      "p_value": 1.0,
+      "test": "mcnemar_exact",
+      "mean_diff_pp": 0.25,
+      "ci_low_pp": -3.0,
+      "ci_high_pp": 3.5
+    },
+    "src_replay": {
+      "b": 29,
+      "c": 32,
+      "n_discordant": 61,
+      "p_value": 0.7982,
+      "test": "mcnemar_exact",
+      "mean_diff_pp": 0.75,
+      "ci_low_pp": -3.0,
+      "ci_high_pp": 4.5
+    },
+    "corrected": {
+      "b": 24,
+      "c": 33,
+      "n_discordant": 57,
+      "p_value": 0.2892,
+      "test": "mcnemar_exact",
+      "mean_diff_pp": 2.25,
+      "ci_low_pp": -1.5,
+      "ci_high_pp": 6.0
+    },
+    "negated": {
+      "b": 31,
+      "c": 29,
+      "n_discordant": 60,
+      "p_value": 0.8974,
+      "test": "mcnemar_exact",
+      "mean_diff_pp": -0.5,
+      "ci_low_pp": -4.25,
+      "ci_high_pp": 3.25
+    },
+    "shuffled": {
+      "b": 30,
+      "c": 34,
+      "n_discordant": 64,
+      "p_value": 0.708,
+      "test": "mcnemar_exact",
+      "mean_diff_pp": 1.0,
+      "ci_low_pp": -3.0,
+      "ci_high_pp": 5.0
+    },
+    "meandiff_ref": {
+      "b": 38,
+      "c": 55,
+      "n_discordant": 93,
+      "p_value": 0.0966,
+      "test": "mcnemar_exact",
+      "mean_diff_pp": 4.25,
+      "ci_low_pp": -0.75,
+      "ci_high_pp": 9.0
+    }
+  },
+  "matched_vs_shuffled": {
+    "b": 13,
+    "c": 12,
+    "n_discordant": 25,
+    "p_value": 1.0,
+    "test": "mcnemar_exact",
+    "mean_diff_pp": -0.25,
+    "ci_low_pp": -2.75,
+    "ci_high_pp": 2.25
+  },
+  "scope": "Historical development outcomes in the original fixed problem order; no new test outcomes."
+}

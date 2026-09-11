@@ -1,0 +1,16 @@
+{
+  "mode": "random",
+  "base_weight_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "common_configuration_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "development_lock_sha256": "abb8c99c0947c0e9faa644280f007504fa31ae9b290a943c1658ce5e05cdf369",
+  "target_trained_parameters": 0,
+  "coefficient": 1,
+  "baseline_dev_nll": 0.7975617104675621,
+  "adapter_dev_nll": 0.7973665453027934,
+  "merged_dev_nll": 0.7973579668905586,
+  "merge_nll_change": -8.578412234783173e-06,
+  "saved_tensors_verified": 338,
+  "saved_sha256": {
+    "model.safetensors": "775b1f3552238df4502a949d6dab4779b3212a25dc08d30d8d2c6ca6a5852c0c"
+  }
+}

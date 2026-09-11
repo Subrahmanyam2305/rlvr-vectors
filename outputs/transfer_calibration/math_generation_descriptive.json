@@ -1,0 +1,29 @@
+{
+  "scope": "Post-confirmation descriptive generation diagnostics; no subset effect inference",
+  "results": {
+    "baseline": {
+      "mean_generated_tokens": 559.658,
+      "median_generated_tokens": 509.0,
+      "boxed": 890,
+      "token_limit": 103
+    },
+    "svd": {
+      "mean_generated_tokens": 555.04,
+      "median_generated_tokens": 508.5,
+      "boxed": 891,
+      "token_limit": 98
+    },
+    "random": {
+      "mean_generated_tokens": 561.224,
+      "median_generated_tokens": 512.5,
+      "boxed": 894,
+      "token_limit": 99
+    },
+    "fixed": {
+      "mean_generated_tokens": 576.949,
+      "median_generated_tokens": 523.5,
+      "boxed": 865,
+      "token_limit": 123
+    }
+  }
+}

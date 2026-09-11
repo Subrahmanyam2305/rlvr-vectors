@@ -1,0 +1,7 @@
+{
+  "created_at": "2026-09-10T16:07:14.065424+00:00",
+  "teacher_decision_created_at": "2026-09-10T16:05:47.237782+00:00",
+  "teacher_decision_sha256": "566e6e4a57599c26c8d7e2c8a4fec1ef99b96b3ecb92e5266e1684bec0f2b5cc",
+  "summary_sha256": "b0fb1d3f3a036359c5f8a8638e35451dec68c2f49fdc97fc263627c6944a92ac",
+  "scope": "First agent inspection of original GSM8K scores, after final teacher development decision."
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Training-prompt activation diagnostic; equal-problem gate RMS before fitting, not accuracy evidence",
+  "n_projections": 196,
+  "summary": {
+    "svd": {
+      "median_rms": 1.5968654155731201,
+      "rms_range": [
+        0.28009575605392456,
+        10.513566017150879
+      ],
+      "median_ratio_to_random": 2.4832237032624205,
+      "geometric_mean_ratio_to_random": 2.4499202157165954,
+      "ratio_range": [
+        0.5523977350230435,
+        8.546366679557595
+      ]
+    },
+    "random": {
+      "median_rms": 0.7035619616508484,
+      "rms_range": [
+        0.11507589370012283,
+        3.793982982635498
+      ],
+      "median_ratio_to_random": 1.0,
+      "geometric_mean_ratio_to_random": 1.0,
+      "ratio_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "math_basis": {
+      "median_rms": 0.8305464088916779,
+      "rms_range": [
+        0.15412597358226776,
+        20.53897476196289
+      ],
+      "median_ratio_to_random": 1.2632243480185854,
+      "geometric_mean_ratio_to_random": 1.5235349821387754,
+      "ratio_range": [
+        0.42010530714378624,
+        11.240267760095103
+      ]
+    }
+  }
+}

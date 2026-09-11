@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-09-10T13:04:03.386195+00:00",
+  "decision_sha256": "821b707acf62888bd9c9c0533f2c9f4aa870cbdc9dd2011e91ff76cce79c4501",
+  "all_four_development_arms_complete": true,
+  "original_gsm8k_scores_still_uninspected": true,
+  "teacher_development_lock_sha256": "5029e1ee11b065135f5da8140bcd5f3fe86bf59dd912f344db805937a17916c5",
+  "followup_analysis_plan_sha256": "a9c079d380afb7aa6fae913a656f44b2e1617cf89ab53a0491dda50f03a697de"
+}

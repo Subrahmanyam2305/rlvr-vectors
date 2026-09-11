@@ -1,0 +1,11 @@
+{
+  "mode": "svd",
+  "fit_sha256": "9171a91a636df1a84cffc7d423297fd059cd8a3033da7bc050cfee973de645f1",
+  "adapter_dev_nll": 0.6130127082578838,
+  "merged_dev_nll": 0.6130927393678576,
+  "merge_nll_change": 8.003110997378826e-05,
+  "saved_tensors_verified": 338,
+  "saved_sha256": {
+    "model.safetensors": "958644aa07dfa45923f4fe75f4ca422697e5c6536aaceefc1db41c9ee6981c18"
+  }
+}

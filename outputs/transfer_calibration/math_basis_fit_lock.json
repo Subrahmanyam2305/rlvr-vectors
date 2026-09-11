@@ -1,0 +1,109 @@
+{
+  "created_at": "2026-09-10T09:13:47.670509+00:00",
+  "configuration": {
+    "code_sha256": {
+      "learned_basis_control.py": "c594642ffe7f50fb05041d4200539168717ef64499c39bbcd9f0684a9cd211d7",
+      "extract_learned_math_basis.py": "e34ad626632c699ef770f1efc1fd73b1c6900c6ee374140fd6f594e319ed0757",
+      "spectral_posttraining_control.py": "509dc40ce26c50d56d7fdda3bd2de2675b3bf551cfa95fc62166f671c4090965",
+      "transfer_calibration.py": "53e89c63005fc7bc8a22257fe9dc1e9e6f893bcd4c90da3a85f7be967e336c54",
+      "shared_eval.py": "fc3a4d5cb44cd282bdc6e9c98efc2f32393798d1be05d794b0de7b6d235a8568",
+      "analyze_transfer_calibration.py": "f90454b0cdd63913eda54c27d7bc4f48b4b819aa3917e3fd1a0b0a2c479d4f75",
+      "audit_calibration_numerics.py": "a7a3b8fa729ba4bcdfad351adfa3edfb46734ab0311b1f9badec17c9761d5e8b"
+    },
+    "artifact_sha256": {
+      "data/transfer_calibration/train.json": "8211a0c8517dcd684215f2b1ea79b8899aa5cfbefc385fd42ed124cf62befe43",
+      "data/transfer_calibration/dev_loss.json": "762983ef4c46bae884520a8a27995526f4fdc8074c89504ba2fe7f8f1c8d0950",
+      "outputs/transfer_calibration/math_basis_factors.pt": "a5aa0795304ce973e17502ed6abfbf87ecfe72ac7d156a424c84ff9f89f1fb3a",
+      "outputs/transfer_calibration/rank1_factors.pt": "08cf7f887e94ba4b61da5bac52fe1e7ac97ad5794c9beddcc3a0180dd189d395",
+      "outputs/transfer_calibration/math_basis_extraction_audit.json": "87ffe83c1c60559a339264f9cb4cf3f58537b4bff81cc11faba395c8de9da571",
+      "outputs/transfer_calibration/fit_svd.json": "2d83b84b50a52ed9310ddde30c599fa42be59acbecc7f0ae9e9093f6e76799d0",
+      "outputs/transfer_calibration/fit_random.json": "8e09c57c69e35f18916b4d97ad3be3a5e837ad2f9be07e37c52139d7f9515725",
+      "outputs/transfer_calibration/learned_control_decision_lock.json": "fd4727bb81099292ba62d1edf562b1174075f3c67128b34dfdfdff41f6400887"
+    },
+    "models": {
+      "Qwen--Qwen2.5-Math-1.5B": {
+        "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+        "model_type": "qwen2",
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936,
+        "tie_word_embeddings": true,
+        "rope_theta": 10000,
+        "rope_scaling": null,
+        "max_position_embeddings": 4096,
+        "rms_norm_eps": 1e-06
+      },
+      "ypwang61--One-Shot-RLVR-Qwen2.5-Math-1.5B-pi1": {
+        "revision": "776538c8f719ab2f40085ad6839a02e861eee796",
+        "model_type": "qwen2",
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936,
+        "tie_word_embeddings": true,
+        "rope_theta": 10000,
+        "rope_scaling": null,
+        "max_position_embeddings": 4096,
+        "rms_norm_eps": 1e-06
+      },
+      "Qwen--Qwen2.5-1.5B-Instruct": {
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "model_type": "qwen2",
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936,
+        "tie_word_embeddings": true,
+        "rope_theta": 1000000.0,
+        "rope_scaling": null,
+        "max_position_embeddings": 32768,
+        "rms_norm_eps": 1e-06
+      },
+      "Qwen--Qwen2.5-1.5B": {
+        "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+        "model_type": "qwen2",
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936,
+        "tie_word_embeddings": true,
+        "rope_theta": 1000000.0,
+        "rope_scaling": null,
+        "max_position_embeddings": 131072,
+        "rms_norm_eps": 1e-06
+      }
+    },
+    "versions": {
+      "torch": "2.13.0",
+      "transformers": "5.16.1",
+      "vllm": "0.27.1",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "math-verify": "0.9.0"
+    },
+    "fit": {
+      "n_train": 256,
+      "n_dev": 64,
+      "trainable_scalars": 196,
+      "epochs": 2,
+      "lr": 0.05,
+      "batch_size": 1,
+      "accumulation": 4,
+      "gradient_norm_clip": 1.0,
+      "coefficient_bounds": [
+        -4.0,
+        4.0
+      ],
+      "seed": 20260910
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "n": 1000,
+  "per_contrast_alpha": 0.025,
+  "method": "Exact sum over discordance count D~Binom(n,q), then gains|D~Binom(D,(q+delta)/(2q)); positive-direction rejection using two-sided McNemar.",
+  "note": "Sensitivity grid computed after protocol lock, before inspecting any fresh outcomes. It does not change the fixed sample size. Alpha .025 is a conservative per-contrast allocation for two tests; this is not post-hoc observed-power analysis.",
+  "rows": [
+    {
+      "discordance_probability": 0.1,
+      "effect_pp": 2.0,
+      "power": 0.36985386262967224
+    },
+    {
+      "discordance_probability": 0.1,
+      "effect_pp": 4.0,
+      "power": 0.9598650878157808
+    },
+    {
+      "discordance_probability": 0.1,
+      "effect_pp": 6.0,
+      "power": 0.999970092348509
+    },
+    {
+      "discordance_probability": 0.15,
+      "effect_pp": 2.0,
+      "power": 0.24497878705671394
+    },
+    {
+      "discordance_probability": 0.15,
+      "effect_pp": 4.0,
+      "power": 0.833988457674282
+    },
+    {
+      "discordance_probability": 0.15,
+      "effect_pp": 6.0,
+      "power": 0.9964182991363785
+    },
+    {
+      "discordance_probability": 0.2,
+      "effect_pp": 2.0,
+      "power": 0.18399293934123165
+    },
+    {
+      "discordance_probability": 0.2,
+      "effect_pp": 4.0,
+      "power": 0.7008228311204049
+    },
+    {
+      "discordance_probability": 0.2,
+      "effect_pp": 6.0,
+      "power": 0.97623956274233
+    },
+    {
+      "discordance_probability": 0.25,
+      "effect_pp": 2.0,
+      "power": 0.14913456277343526
+    },
+    {
+      "discordance_probability": 0.25,
+      "effect_pp": 4.0,
+      "power": 0.5916473702087097
+    },
+    {
+      "discordance_probability": 0.25,
+      "effect_pp": 6.0,
+      "power": 0.9357075647042101
+    }
+  ]
+}

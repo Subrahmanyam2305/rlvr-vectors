@@ -1,0 +1,11 @@
+--- /tmp/rlvr_flashinfer_fd_exchange_original.py	2026-09-10 02:36:58.987001762 +0000
++++ .venv/lib/python3.10/site-packages/flashinfer/comm/fd_exchange.py	2026-09-10 02:36:59.035003002 +0000
+@@ -25,6 +25,8 @@
+ (SOCK_DGRAM) callers.
+ """
+ 
++from __future__ import annotations
++
+ import array
+ import contextlib
+ import logging

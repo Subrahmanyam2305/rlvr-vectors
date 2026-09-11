@@ -1,0 +1,22 @@
+{
+  "study": "teacher_trace_calibration",
+  "mode": "random",
+  "n": 1000,
+  "dtype": "float16",
+  "batch_size": 1,
+  "max_num_seqs": 1,
+  "max_new_tokens": 1024,
+  "max_model_len": 3072,
+  "temperature": 0.0,
+  "repetition_penalty": 1.1,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "seed": 20260910,
+  "enable_prefix_caching": false,
+  "kv_cache_memory_bytes": 268435456,
+  "vllm_version": "0.27.1",
+  "execution_lock_sha256": "43c3b44c83beb6de177d2ff13d3e80c5a7e7af8d67bf3c5909fdcfd4f01779ce",
+  "merge_audit_sha256": "d088589ff77b5a2afb23ad37c51d975bd3b11a05c06008df6c754794c794d55e"
+}

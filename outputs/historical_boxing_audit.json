@@ -1,0 +1,33 @@
+{
+  "note": "Descriptive, conditions on post-intervention outcomes; not a causal or confirmatory subgroup test.",
+  "baseline_boxed_rate": 0.8675,
+  "results": {
+    "svd_top5": {
+      "boxed_rate": 0.865,
+      "gains_from_previously_unboxed": 6,
+      "gains_from_boxed_wrong": 28,
+      "losses_to_unboxed": 8,
+      "losses_to_boxed_wrong": 17,
+      "jointly_boxed_n": 322,
+      "jointly_boxed_net_correct": 11
+    },
+    "mean_diff": {
+      "boxed_rate": 0.8775,
+      "gains_from_previously_unboxed": 6,
+      "gains_from_boxed_wrong": 37,
+      "losses_to_unboxed": 4,
+      "losses_to_boxed_wrong": 25,
+      "jointly_boxed_n": 324,
+      "jointly_boxed_net_correct": 12
+    },
+    "weight": {
+      "boxed_rate": 0.895,
+      "gains_from_previously_unboxed": 12,
+      "gains_from_boxed_wrong": 24,
+      "losses_to_unboxed": 1,
+      "losses_to_boxed_wrong": 29,
+      "jointly_boxed_n": 331,
+      "jointly_boxed_net_correct": -5
+    }
+  }
+}

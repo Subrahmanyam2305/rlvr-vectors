@@ -1,0 +1,42 @@
+{
+  "base_weight_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "common_configuration_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "native_configuration_differences": {
+    "eos_token_id": {
+      "base": 151643,
+      "common_target": 151645
+    },
+    "max_position_embeddings": {
+      "base": 131072,
+      "common_target": 32768
+    },
+    "max_window_layers": {
+      "base": 28,
+      "common_target": 21
+    },
+    "sliding_window": {
+      "base": 131072,
+      "common_target": 32768
+    },
+    "transformers_version": {
+      "base": "4.40.1",
+      "common_target": "4.43.1"
+    },
+    "use_mrope": {
+      "base": false,
+      "common_target": null
+    }
+  },
+  "native_prompt_token_ids_identical": true,
+  "n_prompts_verified": 1050,
+  "maximum_prompt_tokens": 921,
+  "overlay_files_sha256": {
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+  }
+}

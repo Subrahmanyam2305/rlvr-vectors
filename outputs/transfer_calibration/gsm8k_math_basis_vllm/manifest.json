@@ -1,0 +1,29 @@
+{
+  "mode": "math_basis",
+  "split": "gsm8k",
+  "n": 1319,
+  "backend": "vllm_serial",
+  "dtype": "float16",
+  "temperature": 0.0,
+  "max_new_tokens": 1024,
+  "batch_size": 1,
+  "max_num_seqs": 1,
+  "repetition_penalty": 1.1,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "prompt_max_length": 2048,
+  "max_model_len": 3072,
+  "seed": 20260910,
+  "vllm_version": "0.27.1",
+  "dataset_sha256": "86d2f3ad410434bbb117090fcee99f530f8322c4c398a832495f6ffbe5c1905e",
+  "intervention": {
+    "mode": "math_basis",
+    "target_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "factor_sha256": "a5aa0795304ce973e17502ed6abfbf87ecfe72ac7d156a424c84ff9f89f1fb3a",
+    "fit_sha256": "1a4163d48dcf927a821102bba1700c5418666a6557bf6f529f5d6ffdaaf26697",
+    "fit_lock_sha256": "509a231dad91e5ed90646c4c8b039a1a99c79e6a631fc32c2362895556d0b47a"
+  },
+  "execution_lock_sha256": "18ed3e6aa87414f4b2c6d47ae7a6bdad754a5499ada4190612a3eb532207f0de"
+}

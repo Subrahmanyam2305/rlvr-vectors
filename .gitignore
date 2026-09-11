@@ -4,6 +4,7 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+.env
 
 # IDE
 .idea/
@@ -25,3 +26,10 @@ outputs/rank4_vectors.pt
 # Logs
 outputs/*_log.txt
 *.log
+outputs/transfer_calibration/merged_*/
+outputs/detector_transfer/disposable_merged/
+outputs/base_target_transfer/disposable_merged/
+outputs/base_target_transfer/general_base_common_config/
+outputs/teacher_trace_calibration/disposable_merged/
+outputs/base_target_transfer/confirmation_disposable_merged/
+outputs/teacher_trace_calibration/confirmation_disposable_merged/

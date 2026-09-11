@@ -1,0 +1,76 @@
+{
+  "items_test_svd_full_a1.5.json": {
+    "correct": 190,
+    "n": 400,
+    "accuracy": 47.5,
+    "paired": {
+      "b": 42,
+      "c": 47,
+      "n_discordant": 89,
+      "p_value": 0.6718,
+      "test": "mcnemar_exact"
+    },
+    "interval": {
+      "mean_diff_pp": 1.25,
+      "ci_low_pp": -3.5,
+      "ci_high_pp": 5.75
+    }
+  },
+  "items_test_svd_top5_a1.5.json": {
+    "correct": 194,
+    "n": 400,
+    "accuracy": 48.5,
+    "paired": {
+      "b": 25,
+      "c": 34,
+      "n_discordant": 59,
+      "p_value": 0.2976,
+      "test": "mcnemar_exact"
+    },
+    "interval": {
+      "mean_diff_pp": 2.25,
+      "ci_low_pp": -1.5,
+      "ci_high_pp": 6.0
+    }
+  },
+  "items_test_meandiff_a0.01.json": {
+    "correct": 199,
+    "n": 400,
+    "accuracy": 49.75,
+    "paired": {
+      "b": 29,
+      "c": 43,
+      "n_discordant": 72,
+      "p_value": 0.1249,
+      "test": "mcnemar_exact"
+    },
+    "interval": {
+      "mean_diff_pp": 3.5,
+      "ci_low_pp": -0.75,
+      "ci_high_pp": 7.75
+    }
+  },
+  "items_scope_weight_transfer.json": {
+    "correct": 191,
+    "n": 400,
+    "accuracy": 47.75,
+    "paired": {
+      "b": 30,
+      "c": 36,
+      "n_discordant": 66,
+      "p_value": 0.5386,
+      "test": "mcnemar_exact"
+    },
+    "interval": {
+      "mean_diff_pp": 1.5,
+      "ci_low_pp": -2.5,
+      "ci_high_pp": 5.5
+    },
+    "note": "Canonical 1024-token rerun in outputs/partC.log; full delta on 56 o/down projections."
+  },
+  "excluded_artifact": {
+    "file": "items_scope_wt_proj_only.json",
+    "accuracy": 33.75,
+    "reason": "Earlier generation protocol; not comparable with canonical baseline"
+  }
+}

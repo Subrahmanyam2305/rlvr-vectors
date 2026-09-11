@@ -1,0 +1,11 @@
+{
+  "dataset": "EleutherAI/hendrycks_math",
+  "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+  "seed": 20260913,
+  "eligible_reserve": 1497,
+  "reserve_n": 1000,
+  "development_n": 100,
+  "teacher_attempts": 320,
+  "excludes_both_previous_reserves": true,
+  "development_is_exposed": true
+}

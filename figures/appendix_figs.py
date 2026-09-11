@@ -151,13 +151,13 @@ def fig_a3_val_curves():
 
 
 def fig_a4_protocol():
-    """Calibration/validation/test protocol diagram."""
+    """Historical partitions, explicitly showing prior pilot exposure."""
     fig, ax = plt.subplots(figsize=(12, 3.2))
     ax.axis("off")
 
     total = 500
     splits = [
-        ("Test (n=400)", 0, 400, "#1565c0"),
+        ("Historical evaluation (n=400)", 0, 400, "#1565c0"),
         ("Val (n=50)", 400, 450, "#e65100"),
         ("Cal (n=50)", 450, 500, "#2e7d32"),
     ]
@@ -177,16 +177,20 @@ def fig_a4_protocol():
     arrows = [
         (0.95, 0.95, "Sign orient +\nmean-diff vectors", "#2e7d32"),
         (0.85, 0.75, r"Select $\alpha$, K", "#e65100"),
-        (0.4, 0.75, "Final evaluation\n(reported in tables)", "#1565c0"),
+        (0.4, 0.75, "Historical evaluation\n(prior pilot overlap)", "#1565c0"),
     ]
     for x, y, txt, c in arrows:
         ax.annotate(txt, xy=(x, bar_y + bar_h), xytext=(x, y),
                     fontsize=9, ha="center", color=c,
                     arrowprops=dict(arrowstyle="->", color=c, lw=1.5))
 
+    ax.add_patch(plt.Rectangle((0, bar_y), .1, .035, facecolor="#c62828"))
+    ax.text(.5, .08,
+            "Earlier pilots used 0–49; all 500 problems are development data for the new study.",
+            ha="center", va="center", fontsize=10, color="#c62828")
     ax.set_xlim(-0.02, 1.02)
     ax.set_ylim(-0.12, 1.15)
-    ax.set_title("MATH500 Data Split Protocol", fontsize=13, fontweight="bold", pad=10)
+    ax.set_title("Historical MATH500 Partitions", fontsize=13, fontweight="bold", pad=10)
 
     fig.tight_layout()
     path = os.path.join(OUTDIR, "figA4_protocol.png")

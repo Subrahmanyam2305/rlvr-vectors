@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-09-10T09:53:37.704155+00:00",
+  "stage": "training_prompt_rms",
+  "exec_exit_code": 143,
+  "last_progress": "128/256",
+  "reason": "SIGTERM; origin unknown; no Python/CUDA error in log",
+  "action": "Retry unchanged; retain partial log; no completed RMS or fit existed"
+}

@@ -1,0 +1,29 @@
+{
+  "mode": "fixed",
+  "split": "val",
+  "backend": "vllm_serial",
+  "vllm_version": "0.27.1",
+  "dtype": "float16",
+  "seed": 20260910,
+  "intervention": {
+    "target_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "mode": "fixed",
+    "fit": {
+      "coefficient": 1.0
+    },
+    "factor_sha256": "08cf7f887e94ba4b61da5bac52fe1e7ac97ad5794c9beddcc3a0180dd189d395"
+  },
+  "n": 50,
+  "dataset_sha256": "90e76477abbefe33120d405bdade8468e973b16448019d227e0256f37cfe98bc",
+  "max_new_tokens": 1024,
+  "batch_size": 1,
+  "max_num_seqs": 1,
+  "temperature": 0.0,
+  "repetition_penalty": 1.1,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "prompt_max_length": 2048,
+  "max_model_len": 3072
+}

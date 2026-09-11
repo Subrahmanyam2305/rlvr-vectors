@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-09-10T11:39:56.062116+00:00",
+  "exit_code": 137,
+  "stage": "model_loading",
+  "completed_generations": 0,
+  "observation": "Killed during loading with four inference models active; tight host memory; no model output obtained",
+  "action": "Retry unchanged with more host memory"
+}

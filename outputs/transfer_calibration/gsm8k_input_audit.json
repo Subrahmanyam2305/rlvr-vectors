@@ -1,0 +1,9 @@
+{
+  "n": 1319,
+  "max_prompt_tokens": 216,
+  "n_prompt_truncated": 0,
+  "all_reference_self_grades_pass": true,
+  "unique_identities": true,
+  "four_contrast_holm_check_pass": true,
+  "scope": "Input/reference checks before GSM8K inference; no fresh generation outcomes read."
+}

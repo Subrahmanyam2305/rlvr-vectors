@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-09-10T09:48:02.142522+00:00",
+  "known_outcomes": "Original MATH1000 observed negative; original GSM8K/control outcomes uninspected",
+  "sha256": {
+    "detector_transfer.py": "f0826040e76feb8df02bea1ce7f7cee808675596ab0fbd3b08e81136aae5dddf",
+    "detector_transfer_protocol.md": "008f20d95f83bbee98c486fda370570377a1569dd737eba6de32360f030364d7",
+    "test_detector_transfer.py": "90c1b7eb722e995f89967e50138e57846799b8c543f8940e5149297e7321a227",
+    "run_detector_development.sh": "cb89cdf5a2fd9cf5c0fe498639205832d6490a6e5a3ee938af232ed81685c344",
+    "transfer_calibration.py": "53e89c63005fc7bc8a22257fe9dc1e9e6f893bcd4c90da3a85f7be967e336c54",
+    "shared_eval.py": "fc3a4d5cb44cd282bdc6e9c98efc2f32393798d1be05d794b0de7b6d235a8568",
+    "audit_source_training_overlap.py": "03b8af420166ecc2fb24cf8bcea20ca959eb576da5d04bdf6d3a9e14bb2edcdb",
+    "analyze_transfer_calibration.py": "f90454b0cdd63913eda54c27d7bc4f48b4b819aa3917e3fd1a0b0a2c479d4f75",
+    "data/transfer_calibration/train.json": "8211a0c8517dcd684215f2b1ea79b8899aa5cfbefc385fd42ed124cf62befe43",
+    "data/transfer_calibration/dev_loss.json": "762983ef4c46bae884520a8a27995526f4fdc8074c89504ba2fe7f8f1c8d0950",
+    "data/transfer_calibration/fresh_test.json": "23e1575b36ace9c7cfed4aaa0762727b79282f243e694075b8d0209da2b27abc",
+    "data/detector_transfer/development.json": "da0b7cd6d7ba6f3e90cab900a4907d1ad9e76d909cf4313dbf08c5a4e421398a",
+    "data/detector_transfer/reserve_test.json": "cab4c1f6a7df8f380c5e78d79e9389716189375226de4d3b65b5cfc396243b02",
+    "data/detector_transfer/manifest.json": "4b05b6a7234370b3752ac7eec0aca23e1ea00635ba19a0a45217e710f0477eba",
+    "outputs/transfer_calibration/rank1_factors.pt": "08cf7f887e94ba4b61da5bac52fe1e7ac97ad5794c9beddcc3a0180dd189d395",
+    "outputs/transfer_calibration/math_basis_factors.pt": "a5aa0795304ce973e17502ed6abfbf87ecfe72ac7d156a424c84ff9f89f1fb3a",
+    "outputs/transfer_calibration/source_training_overlap_audit.json": "275590d47ab475b15aa1ed6513d1fa27f1930ca639823188e5f096c3d315f211",
+    "outputs/transfer_calibration/fit_svd.json": "2d83b84b50a52ed9310ddde30c599fa42be59acbecc7f0ae9e9093f6e76799d0",
+    "outputs/transfer_calibration/model_configuration_audit.json": "ed388dc1c26f500592f20623e1c999f61f1985331b171482d0ce9248a64dd300",
+    "outputs/transfer_calibration/math_first_outcome_inspection.json": "e03cf401106afbf85993a9c0f06ec6337ffded1f319875c0d5a2dc84e9169b8a"
+  },
+  "advance": {
+    "n": 100,
+    "svd_minus_baseline_correct_at_least": 5,
+    "svd_minus_random_correct_at_least": 3
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-09-10T14:31:01.162143+00:00",
+  "configuration": {
+    "development_lock_sha256": "5029e1ee11b065135f5da8140bcd5f3fe86bf59dd912f344db805937a17916c5",
+    "curation_audit_sha256": "ea75ff19bbacc34fc489fd6ca14954f24d822adc5054dc93cc60c9b53ddaf976",
+    "selected_sha256": {
+      "train": "fdeeaa7c710e7da09a7bc2dcb8eb24cc8baf8da66630814ff2d6e1b9638a284f",
+      "dev_loss": "71f7afba2573eca7e2e4d14f483349da0f8b01f7e30ad36bb7bd4f50bbd58a43"
+    },
+    "torch": "2.13.0+cu130",
+    "transformers": "5.16.1"
+  }
+}

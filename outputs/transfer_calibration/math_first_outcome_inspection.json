@@ -1,0 +1,7 @@
+{
+  "first_inspection_at_utc": "2026-09-10T09:22:11.916529+00:00",
+  "learned_control_execution_lock_sha256": "18ed3e6aa87414f4b2c6d47ae7a6bdad754a5499ada4190612a3eb532207f0de",
+  "learned_control_execution_lock_created_at": "2026-09-10T09:19:56.536438+00:00",
+  "math_complete_and_regraded": true,
+  "gsm8k_partial_outcomes_inspected": false
+}

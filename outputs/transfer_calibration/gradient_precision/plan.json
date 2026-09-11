@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-09-10T12:10:08.505506+00:00",
+  "configuration": {
+    "scales": [
+      1024,
+      4096
+    ],
+    "n_dev": 64,
+    "parameter_updates": 0,
+    "modes": [
+      "svd",
+      "random",
+      "math_basis"
+    ],
+    "configuration": "Same FP16 model/adapter, no gradient checkpointing; scale loss, unscale FP32 scalar gradients.",
+    "known_outcomes": "Original MATH and fixed-input development failures; GSM8K/base-target outcomes uninspected.",
+    "sha256": {
+      "audit_gradient_precision.py": "4322805a909c222e126fbadbc99d0d1e212cd2cb668474677b980b7cef7af101",
+      "test_gradient_precision.py": "039ca57549fc57f7b20d9f33c2b7d85043da9281a5a4aa9b705c6756e5091654",
+      "run_gradient_precision_audit.sh": "a0d4f5bb4ff442ff08c08b3d4c52320b508672f4a2e7e760037e70d99aa5eab6",
+      "transfer_calibration.py": "53e89c63005fc7bc8a22257fe9dc1e9e6f893bcd4c90da3a85f7be967e336c54",
+      "learned_basis_control.py": "c594642ffe7f50fb05041d4200539168717ef64499c39bbcd9f0684a9cd211d7",
+      "data/transfer_calibration/dev_loss.json": "762983ef4c46bae884520a8a27995526f4fdc8074c89504ba2fe7f8f1c8d0950",
+      "outputs/transfer_calibration/rank1_factors.pt": "08cf7f887e94ba4b61da5bac52fe1e7ac97ad5794c9beddcc3a0180dd189d395",
+      "outputs/transfer_calibration/math_basis_factors.pt": "a5aa0795304ce973e17502ed6abfbf87ecfe72ac7d156a424c84ff9f89f1fb3a"
+    }
+  }
+}

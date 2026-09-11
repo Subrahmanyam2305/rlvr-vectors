@@ -1,0 +1,10 @@
+{
+  "transformers_accuracy": 40.0,
+  "vllm_accuracy": 40.0,
+  "vllm_boxed_rate": 0.82,
+  "vllm_elapsed": 445.2149605250006,
+  "correctness_disagreements": 0,
+  "answer_disagreements": 7,
+  "n": 50,
+  "note": "Backend check is on development validation only; not numerical equivalence. vLLM timing overlaps Transformers evaluation."
+}

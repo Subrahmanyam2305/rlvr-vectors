@@ -1,0 +1,35 @@
+{
+  "dataset": "ypwang61/One-Shot-RLVR-Datasets",
+  "revision": "5d37ffc0b9f44f454da37fe7d76c82c82e4a979f",
+  "file": "data/pi1-00000-of-00001.parquet",
+  "source_file_sha256": "a6208c8cf41be7449c609d173e2da48bc8ab908e67ca22676de7a2aab83febcb",
+  "n_training_rows": 128,
+  "n_unique_user_prompts": 1,
+  "source_normalized_hashes": [
+    "80797d60f0ca406c8079cf7d138e310c493ca5378d02ccb75a88feb025c270dd"
+  ],
+  "normalization": "Remove appended Let's think step by step instruction, lowercase, retain alphanumeric characters only.",
+  "comparisons": {
+    "train": {
+      "n": 256,
+      "normalized_matches": [],
+      "wind_and_sail_matches": []
+    },
+    "dev_loss": {
+      "n": 64,
+      "normalized_matches": [],
+      "wind_and_sail_matches": []
+    },
+    "fresh_test": {
+      "n": 1000,
+      "normalized_matches": [],
+      "wind_and_sail_matches": []
+    },
+    "math500": {
+      "n": 500,
+      "normalized_matches": [],
+      "wind_and_sail_matches": []
+    }
+  },
+  "scope": "Prompt-content audit only; does not inspect generated test outcomes or rule out semantic duplicates or pretraining contamination."
+}

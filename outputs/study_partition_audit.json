@@ -1,0 +1,162 @@
+{
+  "created_at": "2026-09-10T12:03:28.260831+00:00",
+  "scope": "Input-only audit; no generation outcomes loaded. Does not rule out semantic duplication or pretraining contamination.",
+  "n_by_partition": {
+    "historical_math500": 500,
+    "human_train": 256,
+    "human_dev_loss": 64,
+    "original_math_confirmation": 1000,
+    "detector_transfer_reserve": 1000,
+    "base_target_transfer_reserve": 1000,
+    "teacher_trace_calibration_reserve": 1000
+  },
+  "within_partition_duplicate_counts": {
+    "historical_math500": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_train": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_dev_loss": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "original_math_confirmation": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "detector_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "base_target_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "teacher_trace_calibration_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    }
+  },
+  "between_partition_overlap_counts": {
+    "historical_math500__human_train": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "historical_math500__human_dev_loss": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "historical_math500__original_math_confirmation": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "historical_math500__detector_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "historical_math500__base_target_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "historical_math500__teacher_trace_calibration_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_train__human_dev_loss": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_train__original_math_confirmation": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_train__detector_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_train__base_target_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_train__teacher_trace_calibration_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_dev_loss__original_math_confirmation": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_dev_loss__detector_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_dev_loss__base_target_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "human_dev_loss__teacher_trace_calibration_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "original_math_confirmation__detector_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "original_math_confirmation__base_target_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "original_math_confirmation__teacher_trace_calibration_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "detector_transfer_reserve__base_target_transfer_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "detector_transfer_reserve__teacher_trace_calibration_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    },
+    "base_target_transfer_reserve__teacher_trace_calibration_reserve": {
+      "whitespace": 0,
+      "normalized": 0
+    }
+  },
+  "source_training_prompt_matches": {
+    "historical_math500": 0,
+    "human_train": 0,
+    "human_dev_loss": 0,
+    "original_math_confirmation": 0,
+    "detector_transfer_reserve": 0,
+    "base_target_transfer_reserve": 0,
+    "teacher_trace_calibration_reserve": 0
+  },
+  "intentional_development_reuse": {
+    "detector_transfer": {
+      "n": 100,
+      "source": "first 100 original MATH confirmation problems"
+    },
+    "teacher_trace_calibration": {
+      "n": 100,
+      "source": "first 100 original MATH confirmation problems"
+    },
+    "base_target_transfer": {
+      "n": 50,
+      "source": "historical MATH500 validation split"
+    }
+  },
+  "teacher_inputs_match_original_256_train_plus_64_dev": true,
+  "partition_file_sha256": {
+    "historical_math500": "488c24ca82cfa166fa014386792bd587dfc4db86b884ddc2ba5bff82de43a467",
+    "human_train": "8211a0c8517dcd684215f2b1ea79b8899aa5cfbefc385fd42ed124cf62befe43",
+    "human_dev_loss": "762983ef4c46bae884520a8a27995526f4fdc8074c89504ba2fe7f8f1c8d0950",
+    "original_math_confirmation": "23e1575b36ace9c7cfed4aaa0762727b79282f243e694075b8d0209da2b27abc",
+    "detector_transfer_reserve": "cab4c1f6a7df8f380c5e78d79e9389716189375226de4d3b65b5cfc396243b02",
+    "base_target_transfer_reserve": "1c634f561fb20166d73b3d5139599b3fc7427ab5ac5dbbce66f0bcd5512911ae",
+    "teacher_trace_calibration_reserve": "2ae8b320ffcb5a5ba01c776b70bdae7eaf506e872906244820e5ac50d7ce720b"
+  }
+}

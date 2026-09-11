@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-09-10T11:06:16.460828+00:00",
+  "known_outcomes": "Original Instruct MATH confirmation negative; fixed-input development and original GSM8K outcomes uninspected",
+  "sha256": {
+    "base_target_transfer.py": "e29a59b925c4d6dccc432dad7fa9180af74399788e6be2de9af1515ee139da88",
+    "base_target_protocol.md": "e9661d0719f9790a1429a50aedd57732847485663d7f487fd31deb27f66a7133",
+    "test_base_target_transfer.py": "bf58fd3651a5ae67490d401b170a35e2c98dbd00287ba9b8e6e5be76ae77355d",
+    "run_base_target_development.sh": "6062b6b7a128464cf1c712227a7a14be544ec5ed91db119560f6dd393c84bb2b",
+    "detector_transfer.py": "f0826040e76feb8df02bea1ce7f7cee808675596ab0fbd3b08e81136aae5dddf",
+    "transfer_calibration.py": "53e89c63005fc7bc8a22257fe9dc1e9e6f893bcd4c90da3a85f7be967e336c54",
+    "shared_eval.py": "fc3a4d5cb44cd282bdc6e9c98efc2f32393798d1be05d794b0de7b6d235a8568",
+    "analyze_transfer_calibration.py": "f90454b0cdd63913eda54c27d7bc4f48b4b819aa3917e3fd1a0b0a2c479d4f75",
+    "audit_source_training_overlap.py": "03b8af420166ecc2fb24cf8bcea20ca959eb576da5d04bdf6d3a9e14bb2edcdb",
+    "data/base_target_transfer/development.json": "faab6f9268f9b2e838ec1aef34542a70cc18897d8cca94d76fe410f747746b52",
+    "data/base_target_transfer/reserve_test.json": "1c634f561fb20166d73b3d5139599b3fc7427ab5ac5dbbce66f0bcd5512911ae",
+    "data/base_target_transfer/manifest.json": "6d44b234d4f4ebd98f39418f677eb5dbf5d47e2b20873e15eab4e45108f7a951",
+    "outputs/transfer_calibration/rank1_factors.pt": "08cf7f887e94ba4b61da5bac52fe1e7ac97ad5794c9beddcc3a0180dd189d395",
+    "outputs/transfer_calibration/math_basis_factors.pt": "a5aa0795304ce973e17502ed6abfbf87ecfe72ac7d156a424c84ff9f89f1fb3a",
+    "outputs/transfer_calibration/source_training_overlap_audit.json": "275590d47ab475b15aa1ed6513d1fa27f1930ca639823188e5f096c3d315f211",
+    "outputs/base_target_transfer/configuration_audit.json": "37e4e511889514d2028c49c41e84ef40d3226980762d426131a56b962c17574f",
+    "data/detector_transfer/reserve_test.json": "cab4c1f6a7df8f380c5e78d79e9389716189375226de4d3b65b5cfc396243b02",
+    "data/transfer_calibration/dev_loss.json": "762983ef4c46bae884520a8a27995526f4fdc8074c89504ba2fe7f8f1c8d0950"
+  },
+  "advance_rule": {
+    "overall_vs_baseline": 5,
+    "overall_vs_random": 3,
+    "within_baseline_boxed_vs_baseline": 2
+  },
+  "joint_family": "Original six plus six fixed-input contrasts if advanced plus four base-target contrasts if advanced"
+}

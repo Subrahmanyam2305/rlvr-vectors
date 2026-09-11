@@ -1,0 +1,299 @@
+{
+  "completed_at_utc": "2026-09-10T09:08:46.593877+00:00",
+  "passed": true,
+  "n_per_arm": 1000,
+  "n_responses_regraded": 4000,
+  "locked_hashes_verified": 12,
+  "artifact_sha256": {
+    "baseline": {
+      "manifest.json": "bcf15ced2e656d3f4e87ba31a60bc22395321aa45ec58cc99d83f8fba61e00f0",
+      "items.jsonl": "de0ce0b4f9e8de318693421cb287a34238ea24038d95ba7f79367ffbbd5a0197",
+      "result.json": "efe816ecbcf41a75a0c41ff3088de7b17c1022c93c4984f25c6208a36c491e1a"
+    },
+    "svd": {
+      "manifest.json": "0bf569b555332cc2dbe86130b048296b15b2f782061be3be39fbb773b09388d6",
+      "items.jsonl": "7e2d31891a7eab4a8306b0f7eaeae6f30af296b3755c582f517f0677b5c09feb",
+      "result.json": "7c8c8939f827f1b010195495e3bad9a17bdcab3ef69b5292fae4d6298f157e19"
+    },
+    "random": {
+      "manifest.json": "1674bc4590be567764e345f83e8444832b10afd29659e70ec0087e592dab06a8",
+      "items.jsonl": "535c6787f4f5f10d1764c368e71df08956955878615638f7dc785a60c2a6cfd0",
+      "result.json": "2571178c7cd87c8303ecaebfe31e548af62fe8e91451dda332c60389e578ea36"
+    },
+    "fixed": {
+      "manifest.json": "2b48ae2447bf09dc826c0a4e6465a8adb17e33b54bef1e915a6eac2c0505b83a",
+      "items.jsonl": "f710668603907968ea22ada2a3623c7105c04079be73a58bece2e0492410511d",
+      "result.json": "511a527330c75f85d020d2b17b6d5e6f75070994ae532d015ad3f505104b20ca"
+    }
+  },
+  "summary_sha256": "61632fb67a1d0661834f82450164c6274cb5c64704847194569f022267e91c40",
+  "diagnostics": {
+    "baseline": {
+      "mean_generated_tokens": 559.658,
+      "median_generated_tokens": 509.0,
+      "boxed_rate": 0.89,
+      "token_limit_rate": 0.103,
+      "strata_descriptive_only": {
+        "type": {
+          "Algebra": {
+            "n": 252,
+            "correct": 181
+          },
+          "Counting & Probability": {
+            "n": 96,
+            "correct": 38
+          },
+          "Geometry": {
+            "n": 93,
+            "correct": 41
+          },
+          "Intermediate Algebra": {
+            "n": 176,
+            "correct": 53
+          },
+          "Number Theory": {
+            "n": 101,
+            "correct": 44
+          },
+          "Prealgebra": {
+            "n": 178,
+            "correct": 105
+          },
+          "Precalculus": {
+            "n": 104,
+            "correct": 34
+          }
+        },
+        "level": {
+          "Level 1": {
+            "n": 85,
+            "correct": 71
+          },
+          "Level 2": {
+            "n": 177,
+            "correct": 123
+          },
+          "Level 3": {
+            "n": 233,
+            "correct": 132
+          },
+          "Level 4": {
+            "n": 241,
+            "correct": 108
+          },
+          "Level 5": {
+            "n": 264,
+            "correct": 62
+          }
+        }
+      }
+    },
+    "svd": {
+      "mean_generated_tokens": 555.04,
+      "median_generated_tokens": 508.5,
+      "boxed_rate": 0.891,
+      "token_limit_rate": 0.098,
+      "strata_descriptive_only": {
+        "type": {
+          "Algebra": {
+            "n": 252,
+            "correct": 172
+          },
+          "Counting & Probability": {
+            "n": 96,
+            "correct": 35
+          },
+          "Geometry": {
+            "n": 93,
+            "correct": 37
+          },
+          "Intermediate Algebra": {
+            "n": 176,
+            "correct": 60
+          },
+          "Number Theory": {
+            "n": 101,
+            "correct": 42
+          },
+          "Prealgebra": {
+            "n": 178,
+            "correct": 109
+          },
+          "Precalculus": {
+            "n": 104,
+            "correct": 35
+          }
+        },
+        "level": {
+          "Level 1": {
+            "n": 85,
+            "correct": 68
+          },
+          "Level 2": {
+            "n": 177,
+            "correct": 119
+          },
+          "Level 3": {
+            "n": 233,
+            "correct": 137
+          },
+          "Level 4": {
+            "n": 241,
+            "correct": 105
+          },
+          "Level 5": {
+            "n": 264,
+            "correct": 61
+          }
+        }
+      }
+    },
+    "random": {
+      "mean_generated_tokens": 561.224,
+      "median_generated_tokens": 512.5,
+      "boxed_rate": 0.894,
+      "token_limit_rate": 0.099,
+      "strata_descriptive_only": {
+        "type": {
+          "Algebra": {
+            "n": 252,
+            "correct": 181
+          },
+          "Counting & Probability": {
+            "n": 96,
+            "correct": 40
+          },
+          "Geometry": {
+            "n": 93,
+            "correct": 43
+          },
+          "Intermediate Algebra": {
+            "n": 176,
+            "correct": 52
+          },
+          "Number Theory": {
+            "n": 101,
+            "correct": 43
+          },
+          "Prealgebra": {
+            "n": 178,
+            "correct": 106
+          },
+          "Precalculus": {
+            "n": 104,
+            "correct": 32
+          }
+        },
+        "level": {
+          "Level 1": {
+            "n": 85,
+            "correct": 70
+          },
+          "Level 2": {
+            "n": 177,
+            "correct": 120
+          },
+          "Level 3": {
+            "n": 233,
+            "correct": 135
+          },
+          "Level 4": {
+            "n": 241,
+            "correct": 108
+          },
+          "Level 5": {
+            "n": 264,
+            "correct": 64
+          }
+        }
+      }
+    },
+    "fixed": {
+      "mean_generated_tokens": 576.949,
+      "median_generated_tokens": 523.5,
+      "boxed_rate": 0.865,
+      "token_limit_rate": 0.123,
+      "strata_descriptive_only": {
+        "type": {
+          "Algebra": {
+            "n": 252,
+            "correct": 172
+          },
+          "Counting & Probability": {
+            "n": 96,
+            "correct": 37
+          },
+          "Geometry": {
+            "n": 93,
+            "correct": 41
+          },
+          "Intermediate Algebra": {
+            "n": 176,
+            "correct": 51
+          },
+          "Number Theory": {
+            "n": 101,
+            "correct": 36
+          },
+          "Prealgebra": {
+            "n": 178,
+            "correct": 106
+          },
+          "Precalculus": {
+            "n": 104,
+            "correct": 31
+          }
+        },
+        "level": {
+          "Level 1": {
+            "n": 85,
+            "correct": 64
+          },
+          "Level 2": {
+            "n": 177,
+            "correct": 115
+          },
+          "Level 3": {
+            "n": 233,
+            "correct": 132
+          },
+          "Level 4": {
+            "n": 241,
+            "correct": 105
+          },
+          "Level 5": {
+            "n": 264,
+            "correct": 58
+          }
+        }
+      }
+    }
+  },
+  "svd_transitions_vs_comparator": {
+    "baseline": {
+      "gains": 72,
+      "losses": 78,
+      "gains_from_comparator_unboxed": 10,
+      "gains_from_comparator_boxed_wrong": 62,
+      "losses_to_svd_unboxed": 15,
+      "losses_to_svd_boxed_wrong": 63
+    },
+    "random": {
+      "gains": 75,
+      "losses": 82,
+      "gains_from_comparator_unboxed": 9,
+      "gains_from_comparator_boxed_wrong": 66,
+      "losses_to_svd_unboxed": 14,
+      "losses_to_svd_boxed_wrong": 68
+    },
+    "fixed": {
+      "gains": 100,
+      "losses": 84,
+      "gains_from_comparator_unboxed": 17,
+      "gains_from_comparator_boxed_wrong": 83,
+      "losses_to_svd_unboxed": 17,
+      "losses_to_svd_boxed_wrong": 67
+    }
+  },
+  "diagnostic_scope": "Descriptive error analysis after all arms completed; no subgroup hypothesis tests or causal claims from post-treatment formatting strata."
+}

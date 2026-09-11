@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-09-10T08:47:46.072749+00:00",
+  "fresh_outcomes_inspected": false,
+  "protocol": "learned_basis_control_protocol.md",
+  "primary_family": [
+    "math_svd_vs_baseline",
+    "math_svd_vs_random",
+    "math_svd_vs_math_basis",
+    "gsm8k_svd_vs_baseline",
+    "gsm8k_svd_vs_random",
+    "gsm8k_svd_vs_math_basis"
+  ],
+  "sha256": {
+    "learned_basis_control_protocol.md": "1dc933bf373a02b640d76c66198e1e38b70ba885685bf3e76ef071dd6a8ef122",
+    "outputs/transfer_calibration/confirmation_lock.json": "b7bae3e4020319b5e063131ae0f72fa33255128e0acefc1da5dbccfdb686dab7",
+    "outputs/transfer_calibration/gsm8k_replication_lock.json": "bc17a1f19b8d206064f1588de632b22977a177f9541a98d20f02fb1558ffbc10",
+    "outputs/transfer_calibration/model_configuration_audit.json": "ed388dc1c26f500592f20623e1c999f61f1985331b171482d0ce9248a64dd300"
+  }
+}

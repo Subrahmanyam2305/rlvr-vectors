@@ -1,4 +1,11 @@
-"""Figures 4 & 5: Combined behavioral forest plots (primary results + gate mediation)."""
+"""Historical behavioral plots using saved paired outcomes, never synthetic CIs."""
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from shared_eval import bootstrap_ci, mcnemar_test
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -39,6 +46,7 @@ def draw_forest(ax, labels, deltas, ci_lo, ci_hi, pvals,
 
     ax.set_yticks(y_pos)
     ax.set_yticklabels(labels, fontsize=10)
+    ax.set_ylim(-.2 if direct_contrast else .4, n + .6)
     ax.set_xlabel(r"$\Delta$ accuracy vs baseline (pp)", fontsize=11)
     ax.set_title(title, fontsize=12, fontweight="bold")
     ax.grid(axis="x", alpha=0.2)
@@ -51,6 +59,28 @@ def draw_forest(ax, labels, deltas, ci_lo, ci_hi, pvals,
 
 
 def draw():
+    historical = json.loads((ROOT / "outputs/historical_statistics_audit.json").read_text())
+    mediation = json.loads((ROOT / "outputs/gate_mediation_results.json").read_text())
+    baseline = json.loads((ROOT / "outputs/items_baseline_test.json").read_text())
+    ca = [bool(x["correct"]) for x in baseline["items"]]
+    assert len(ca) == 400 and sum(ca) == 185
+    gate_stats = {}
+    for key, result in mediation["results"].items():
+        if key == "baseline":
+            continue
+        cb = result["item_correct"]
+        assert len(cb) == 400 and sum(cb) == result["correct"]
+        stats = {**mcnemar_test(ca, cb), **bootstrap_ci(ca, cb)}
+        assert stats == mediation["paired_stats"][key], key
+        gate_stats[key] = stats
+    direct = {**mcnemar_test(mediation["results"]["shuffled"]["item_correct"],
+                            mediation["results"]["src_replay"]["item_correct"]),
+              **bootstrap_ci(mediation["results"]["shuffled"]["item_correct"],
+                             mediation["results"]["src_replay"]["item_correct"])}
+    (ROOT / "outputs/historical_gate_statistics_audit.json").write_text(
+        json.dumps({"against_baseline": gate_stats, "matched_vs_shuffled": direct,
+                    "scope": "Historical development outcomes in the original fixed problem order; no new test outcomes."},
+                   indent=2) + "\n")
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5), gridspec_kw={"width_ratios": [1, 1.3]})
 
     # --- Panel A: Primary results (Table 1) ---
@@ -58,15 +88,17 @@ def draw():
         "Mean-difference\n" + r"($\alpha$=0.01)",
         "SVD top-5\n" + r"($\alpha$=1.5, K=5)",
         "SVD full\n" + r"($\alpha$=1.5)",
-        "Weight transfer\n(o_proj + down_proj)",
+        "Full-delta transfer\n(o_proj + down_proj)",
     ]
-    deltas_1 = [3.50, 2.25, 1.25, 1.50]
-    ci_lo_1 = [-0.75, -1.50, -3.50, -2.50]
-    ci_hi_1 = [7.75, 6.00, 5.75, 5.50]
-    pvals_1 = [0.125, 0.298, 0.672, 0.539]
+    keys_1 = ["items_test_meandiff_a0.01.json", "items_test_svd_top5_a1.5.json",
+              "items_test_svd_full_a1.5.json", "items_scope_weight_transfer.json"]
+    deltas_1 = [historical[k]["interval"]["mean_diff_pp"] for k in keys_1]
+    ci_lo_1 = [historical[k]["interval"]["ci_low_pp"] for k in keys_1]
+    ci_hi_1 = [historical[k]["interval"]["ci_high_pp"] for k in keys_1]
+    pvals_1 = [historical[k]["paired"]["p_value"] for k in keys_1]
 
     draw_forest(ax1, labels_1, deltas_1, ci_lo_1, ci_hi_1, pvals_1,
-                "A. Primary Results (n=400, held-out)")
+                "A. Historical Steering (n=400)")
 
     # --- Panel B: Gate mediation (Table 2) ---
     labels_2 = [
@@ -74,24 +106,25 @@ def draw():
         "Natural\n" + r"$v^\top x_{\mathrm{tgt}}$",
         "Magnitude-corrected",
         "Global const\n(src mean)",
-        "Shuffled src oracle",
-        "Per-problem\nsrc oracle",
+        "Shuffled source-base\nprompt mean",
+        "Matched source-base\nprompt mean",
         "Global const\n(src RMS)",
         "Negated\n" + r"$-v^\top x_{\mathrm{tgt}}$",
     ]
-    deltas_2 = [4.25, 3.00, 2.25, 2.25, 1.00, 0.75, 0.25, -0.50]
-    n_test = 400
-    # Approximate CIs from binomial for paired data (conservative Wilson)
-    ci_half = [3.5, 3.2, 3.2, 3.2, 3.0, 3.0, 2.8, 2.8]
-    ci_lo_2 = [d - h for d, h in zip(deltas_2, ci_half)]
-    ci_hi_2 = [d + h for d, h in zip(deltas_2, ci_half)]
-    pvals_2 = [0.06, 0.15, 0.30, 0.30, 0.70, 0.80, 0.90, 0.70]
+    keys_2 = ["meandiff_ref", "natural", "corrected", "src_mean", "shuffled",
+              "src_replay", "src_rms", "negated"]
+    deltas_2 = [gate_stats[k]["mean_diff_pp"] for k in keys_2]
+    ci_lo_2 = [gate_stats[k]["ci_low_pp"] for k in keys_2]
+    ci_hi_2 = [gate_stats[k]["ci_high_pp"] for k in keys_2]
+    pvals_2 = [gate_stats[k]["p_value"] for k in keys_2]
+    direct_note = (f"Matched − shuffled: {direct['mean_diff_pp']:+.2f} pp, "
+                   f"p={direct['p_value']:.1f}")
 
     highlight = {4, 5}
     draw_forest(ax2, labels_2, deltas_2, ci_lo_2, ci_hi_2, pvals_2,
-                "B. Gate Mediation (n=400, held-out)",
+                "B. Historical Gate Mediation (n=400)",
                 highlight_pair=highlight,
-                direct_contrast=r"src_replay vs shuffled: $\Delta$=−0.25 pp, p=1.0")
+                direct_contrast=direct_note)
 
     fig.tight_layout(w_pad=3)
     path = os.path.join(OUTDIR, "fig4_5_behavioral_results.png")
@@ -102,9 +135,9 @@ def draw():
     # Also save individual panels
     for panel_name, labels, deltas, ci_lo, ci_hi, pvals, title, hp, dc in [
         ("fig4_primary_forest", labels_1, deltas_1, ci_lo_1, ci_hi_1, pvals_1,
-         "Primary Results (n=400, held-out)", None, None),
+         "Historical Steering (n=400)", None, None),
         ("fig5_mediation_forest", labels_2, deltas_2, ci_lo_2, ci_hi_2, pvals_2,
-         "Gate Mediation (n=400, held-out)", highlight, r"src_replay vs shuffled: $\Delta$=−0.25 pp, p=1.0"),
+         "Historical Gate Mediation (n=400)", highlight, direct_note),
     ]:
         fig2, ax = plt.subplots(figsize=(7, 4.5))
         draw_forest(ax, labels, deltas, ci_lo, ci_hi, pvals, title,

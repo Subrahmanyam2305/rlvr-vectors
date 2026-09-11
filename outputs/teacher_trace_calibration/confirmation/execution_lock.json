@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-09-10T16:23:34.634880+00:00",
+  "configuration": {
+    "study": "teacher_trace_calibration",
+    "generation": {
+      "n": 1000,
+      "dtype": "float16",
+      "batch_size": 1,
+      "max_num_seqs": 1,
+      "max_new_tokens": 1024,
+      "max_model_len": 3072,
+      "temperature": 0.0,
+      "repetition_penalty": 1.1,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "seed": 20260910,
+      "enable_prefix_caching": false,
+      "kv_cache_memory_bytes": 268435456
+    },
+    "maximum_prompt_tokens": 1364,
+    "primary_comparisons": [
+      "svd_vs_baseline",
+      "svd_vs_random",
+      "svd_vs_math_basis",
+      "svd_vs_baseline_boxed"
+    ],
+    "family": "Original six plus four for each advanced follow-up; final joint Holm only.",
+    "sha256": {
+      "followup_confirmation.py": "0e6540ee1ab1abf601f7de136a3221dfa035db26057cc436b387df29c8c85974",
+      "run_followup_confirmation.sh": "cd8de5d8e4b15e1aae405dd42d83af171f722ae13876a6125136d81b18b38437",
+      "outputs/teacher_trace_calibration/development_lock.json": "5029e1ee11b065135f5da8140bcd5f3fe86bf59dd912f344db805937a17916c5",
+      "outputs/teacher_trace_calibration/development_decision.json": "566e6e4a57599c26c8d7e2c8a4fec1ef99b96b3ecb92e5266e1684bec0f2b5cc",
+      "data/teacher_trace_calibration/reserve_test.json": "2ae8b320ffcb5a5ba01c776b70bdae7eaf506e872906244820e5ac50d7ce720b",
+      "outputs/transfer_calibration/rank1_factors.pt": "08cf7f887e94ba4b61da5bac52fe1e7ac97ad5794c9beddcc3a0180dd189d395",
+      "outputs/transfer_calibration/math_basis_factors.pt": "a5aa0795304ce973e17502ed6abfbf87ecfe72ac7d156a424c84ff9f89f1fb3a",
+      "base_target_transfer.py": "e29a59b925c4d6dccc432dad7fa9180af74399788e6be2de9af1515ee139da88",
+      "teacher_trace_calibration.py": "ffb2d9db9267c2f5b1d3d1105dbdd2447e60b7c494854ae6450aa065e2e37e47",
+      "shared_eval.py": "fc3a4d5cb44cd282bdc6e9c98efc2f32393798d1be05d794b0de7b6d235a8568",
+      "analyze_transfer_calibration.py": "f90454b0cdd63913eda54c27d7bc4f48b4b819aa3917e3fd1a0b0a2c479d4f75",
+      "outputs/teacher_trace_calibration/selected_fits_lock.json": "0c2386a7dd2fdd11058782ffa77ea65230770e511e8e244876da929092438895",
+      "outputs/teacher_trace_calibration/merge_audit_svd.json": "165aaeff573be39ddf8c39f10313fd0307db9ddd250ebf8be8b52c8862c783b4",
+      "outputs/teacher_trace_calibration/merge_audit_random.json": "cab29d0911e2ca31f2b09c194e6491ce1ace0c90ad41b0c52bdb82de61667d8c",
+      "outputs/teacher_trace_calibration/merge_audit_math_basis.json": "5aac641591c22e0cfc2241e0f61bf30747b646ead190323278b93aab28928564"
+    }
+  }
+}

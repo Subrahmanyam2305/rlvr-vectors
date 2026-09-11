@@ -1,0 +1,143 @@
+{
+  "created_at": "2026-09-10T21:29:34.315355+00:00",
+  "scope": "Completed exposed development only; no original GSM8K outcomes loaded.",
+  "studies": {
+    "detector_transfer": {
+      "status": "development_only",
+      "passes_advance_rule": false,
+      "generation": {
+        "baseline": {
+          "n": 100,
+          "correct": 46,
+          "boxed": 86,
+          "token_limit": 14,
+          "mean_generated_tokens": 567.73,
+          "median_generated_tokens": 522.0
+        },
+        "svd": {
+          "n": 100,
+          "correct": 22,
+          "boxed": 96,
+          "token_limit": 1,
+          "mean_generated_tokens": 182.69,
+          "median_generated_tokens": 125.5
+        },
+        "random": {
+          "n": 100,
+          "correct": 21,
+          "boxed": 94,
+          "token_limit": 3,
+          "mean_generated_tokens": 240.97,
+          "median_generated_tokens": 158.0
+        },
+        "math_basis": {
+          "n": 100,
+          "correct": 22,
+          "boxed": 93,
+          "token_limit": 6,
+          "mean_generated_tokens": 244.62,
+          "median_generated_tokens": 151.0
+        }
+      }
+    },
+    "base_target_transfer": {
+      "status": "development_only",
+      "passes_advance_rule": false,
+      "generation": {
+        "baseline": {
+          "n": 50,
+          "correct": 0,
+          "boxed": 6,
+          "token_limit": 42,
+          "mean_generated_tokens": 921.36,
+          "median_generated_tokens": 1024.0
+        },
+        "svd": {
+          "n": 50,
+          "correct": 1,
+          "boxed": 8,
+          "token_limit": 43,
+          "mean_generated_tokens": 951.04,
+          "median_generated_tokens": 1024.0
+        },
+        "random": {
+          "n": 50,
+          "correct": 0,
+          "boxed": 6,
+          "token_limit": 43,
+          "mean_generated_tokens": 938.72,
+          "median_generated_tokens": 1024.0
+        },
+        "math_basis": {
+          "n": 50,
+          "correct": 1,
+          "boxed": 8,
+          "token_limit": 40,
+          "mean_generated_tokens": 893.06,
+          "median_generated_tokens": 1024.0
+        }
+      }
+    },
+    "teacher_trace_calibration": {
+      "status": "development_only",
+      "passes_advance_rule": true,
+      "generation": {
+        "baseline": {
+          "n": 100,
+          "correct": 46,
+          "boxed": 86,
+          "token_limit": 14,
+          "mean_generated_tokens": 567.73,
+          "median_generated_tokens": 522.0
+        },
+        "svd": {
+          "n": 100,
+          "correct": 52,
+          "boxed": 88,
+          "token_limit": 11,
+          "mean_generated_tokens": 562.24,
+          "median_generated_tokens": 527.0
+        },
+        "random": {
+          "n": 100,
+          "correct": 46,
+          "boxed": 88,
+          "token_limit": 12,
+          "mean_generated_tokens": 568.26,
+          "median_generated_tokens": 517.0
+        },
+        "math_basis": {
+          "n": 100,
+          "correct": 51,
+          "boxed": 87,
+          "token_limit": 13,
+          "mean_generated_tokens": 558.65,
+          "median_generated_tokens": 499.0
+        }
+      }
+    }
+  },
+  "source_files_sha256": {
+    "outputs/transfer_calibration/fresh_test_baseline_vllm/result.json": "efe816ecbcf41a75a0c41ff3088de7b17c1022c93c4984f25c6208a36c491e1a",
+    "outputs/detector_transfer/development_decision.json": "5f19db8131890e33561bc81d02aedd38f7935508d8ceef6c25979101157c9bb1",
+    "outputs/detector_transfer/development_svd/items.jsonl": "fa12042f052de41b99cf2129530d8a3dbaf3bd608f060075f8e8f0d72a1df04c",
+    "outputs/detector_transfer/development_random/items.jsonl": "42ff76fb89ef422d09d91f76c213c35a712965c2b4476f9a0d6555aebbd937b5",
+    "outputs/detector_transfer/development_math_basis/items.jsonl": "714720aa78627a735117854cb3ea1a49ebc163d58f0d479c2a75f1d62f5ee82e",
+    "outputs/base_target_transfer/development_decision.json": "821b707acf62888bd9c9c0533f2c9f4aa870cbdc9dd2011e91ff76cce79c4501",
+    "outputs/base_target_transfer/development_baseline/items.jsonl": "7e9674a42c6050418a05f7aa728c78f5624daa3573dbd0b65da7c1c835cbb4bd",
+    "outputs/base_target_transfer/development_svd/items.jsonl": "ff9a15f28807003aa2b75b9beb5884f5109de843e7955384aea3914f11d60169",
+    "outputs/base_target_transfer/development_random/items.jsonl": "e7294703bc90b233e8ba448251ffb9389f92ca4a372183b761a13964aaadd2bc",
+    "outputs/base_target_transfer/development_math_basis/items.jsonl": "d74a3ea15bcad995fbe5d51385709eeb1b31db7a1df927529586aab65402e530",
+    "outputs/teacher_trace_calibration/development_decision.json": "566e6e4a57599c26c8d7e2c8a4fec1ef99b96b3ecb92e5266e1684bec0f2b5cc",
+    "outputs/teacher_trace_calibration/development_svd/items.jsonl": "873cbb15631ab30183242775168350a094d59807b35bae2805ea7f1be76dec69",
+    "outputs/teacher_trace_calibration/development_random/items.jsonl": "4da05da87e58e88b4ab9f2dda7c2f97e856eb1896ba8a9a64b3166a2df1e6b76",
+    "outputs/teacher_trace_calibration/development_math_basis/items.jsonl": "acab58be218155493cad2954bd55ab9631f47bdd467475d8a3d6776e4bd5164d",
+    "outputs/teacher_trace_calibration/curation_audit.json": "ea75ff19bbacc34fc489fd6ca14954f24d822adc5054dc93cc60c9b53ddaf976",
+    "outputs/teacher_trace_calibration/fit_svd.json": "12df99378bc0cc00af6bfce76ead4b4226bb76191a48025ffb29b95a479f6351",
+    "outputs/teacher_trace_calibration/merge_audit_svd.json": "165aaeff573be39ddf8c39f10313fd0307db9ddd250ebf8be8b52c8862c783b4",
+    "outputs/teacher_trace_calibration/fit_random.json": "7fa21f7369ee8b6cd7d36ffb47ce2c850bc45dc81cbb916389b3a3f7e36e883d",
+    "outputs/teacher_trace_calibration/merge_audit_random.json": "cab29d0911e2ca31f2b09c194e6491ce1ace0c90ad41b0c52bdb82de61667d8c",
+    "outputs/teacher_trace_calibration/fit_math_basis.json": "7ae0bd44765a80989e2bb1ba5242bc5bb00aca61b5ec2a2c63d085c52255090f",
+    "outputs/teacher_trace_calibration/merge_audit_math_basis.json": "5aac641591c22e0cfc2241e0f61bf30747b646ead190323278b93aab28928564"
+  }
+}

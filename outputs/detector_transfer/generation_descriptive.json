@@ -1,0 +1,29 @@
+{
+  "scope": "Completed exposed development only; post-decision diagnostics",
+  "results": {
+    "baseline": {
+      "boxed": 86,
+      "token_limit": 14,
+      "mean_generated_tokens": 567.73,
+      "median_generated_tokens": 522.0
+    },
+    "svd": {
+      "boxed": 96,
+      "token_limit": 1,
+      "mean_generated_tokens": 182.69,
+      "median_generated_tokens": 125.5
+    },
+    "random": {
+      "boxed": 94,
+      "token_limit": 3,
+      "mean_generated_tokens": 240.97,
+      "median_generated_tokens": 158.0
+    },
+    "math_basis": {
+      "boxed": 93,
+      "token_limit": 6,
+      "mean_generated_tokens": 244.62,
+      "median_generated_tokens": 151.0
+    }
+  }
+}

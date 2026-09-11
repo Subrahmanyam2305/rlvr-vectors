@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-09-10T16:06:01.947874+00:00",
+  "path": "outputs/teacher_trace_calibration/disposable_merged",
+  "removed_files_bytes": {
+    "chat_template.jinja": 2507,
+    "config.json": 1372,
+    "model.safetensors": 3087466808,
+    "owned_by_teacher_trace_calibration": 55,
+    "intervention.json": 390,
+    "generation_config.json": 242,
+    "tokenizer.json": 11421892,
+    "tokenizer_config.json": 690
+  },
+  "total_bytes": 3098893956,
+  "decision_sha256": "566e6e4a57599c26c8d7e2c8a4fec1ef99b96b3ecb92e5266e1684bec0f2b5cc",
+  "preserved": "Compact fits, factors, selected-fit locks, merge audits and all raw responses."
+}

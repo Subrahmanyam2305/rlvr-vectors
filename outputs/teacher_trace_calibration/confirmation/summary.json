@@ -1,0 +1,147 @@
+{
+  "created_at": "2026-09-10T21:29:19.141052+00:00",
+  "study": "teacher_trace_calibration",
+  "status": "completed_followup_confirmation",
+  "n": 1000,
+  "regraded_responses": 4000,
+  "results": {
+    "baseline": {
+      "correct": 467,
+      "total": 1000,
+      "accuracy": 46.7,
+      "wilson_ci": [
+        43.6,
+        49.8
+      ]
+    },
+    "svd": {
+      "correct": 470,
+      "total": 1000,
+      "accuracy": 47.0,
+      "wilson_ci": [
+        43.9,
+        50.1
+      ]
+    },
+    "random": {
+      "correct": 469,
+      "total": 1000,
+      "accuracy": 46.9,
+      "wilson_ci": [
+        43.8,
+        50.0
+      ]
+    },
+    "math_basis": {
+      "correct": 456,
+      "total": 1000,
+      "accuracy": 45.6,
+      "wilson_ci": [
+        42.5,
+        48.7
+      ]
+    }
+  },
+  "baseline_boxed_subset": {
+    "baseline": {
+      "correct": 467,
+      "total": 882,
+      "accuracy": 52.94784580498866,
+      "wilson_ci": [
+        49.6,
+        56.2
+      ]
+    },
+    "svd": {
+      "correct": 456,
+      "total": 882,
+      "accuracy": 51.70068027210884,
+      "wilson_ci": [
+        48.4,
+        55.0
+      ]
+    },
+    "random": {
+      "correct": 467,
+      "total": 882,
+      "accuracy": 52.94784580498866,
+      "wilson_ci": [
+        49.6,
+        56.2
+      ]
+    },
+    "math_basis": {
+      "correct": 444,
+      "total": 882,
+      "accuracy": 50.34013605442177,
+      "wilson_ci": [
+        47.0,
+        53.6
+      ]
+    }
+  },
+  "comparisons": {
+    "svd_vs_baseline": {
+      "lost": 75,
+      "gained": 78,
+      "p_value": 0.8716178400407862,
+      "mean_diff_pp": 0.3,
+      "ci_low_pp": -2.1,
+      "ci_high_pp": 2.8
+    },
+    "svd_vs_random": {
+      "lost": 78,
+      "gained": 79,
+      "p_value": 1.0,
+      "mean_diff_pp": 0.1,
+      "ci_low_pp": -2.4,
+      "ci_high_pp": 2.6
+    },
+    "svd_vs_math_basis": {
+      "lost": 71,
+      "gained": 85,
+      "p_value": 0.2979336445419193,
+      "mean_diff_pp": 1.4,
+      "ci_low_pp": -1.1,
+      "ci_high_pp": 3.8
+    },
+    "svd_vs_baseline_boxed": {
+      "lost": 75,
+      "gained": 64,
+      "p_value": 0.39641508495172656,
+      "mean_diff_pp": -1.25,
+      "ci_low_pp": -3.85,
+      "ci_high_pp": 1.36
+    }
+  },
+  "multiplicity": "Unadjusted here; requires final joint Holm family.",
+  "generation_diagnostics": {
+    "baseline": {
+      "boxed_rate": 0.882,
+      "token_limit_rate": 0.113,
+      "mean_generated_tokens": 570.391
+    },
+    "svd": {
+      "boxed_rate": 0.884,
+      "token_limit_rate": 0.106,
+      "mean_generated_tokens": 571.253
+    },
+    "random": {
+      "boxed_rate": 0.882,
+      "token_limit_rate": 0.112,
+      "mean_generated_tokens": 565.62
+    },
+    "math_basis": {
+      "boxed_rate": 0.892,
+      "token_limit_rate": 0.104,
+      "mean_generated_tokens": 565.056
+    }
+  },
+  "raw_sha256": {
+    "baseline": "cd760864c7a23e564acd0cb48e7305fa62ef0f51b285967145ba88648e58039d",
+    "svd": "f2528c25a47fa1f98bb4e9fe7c0b235307b7268c30b1f720cfae35db4b3c8208",
+    "random": "677bfd28a70a673313563129014a22afab626709ea27dd4460c3ef538e121321",
+    "math_basis": "4d649977925062011547a50a0058da5d3d74b5c50568bff9ddb3353379210d58"
+  },
+  "execution_lock_sha256": "43c3b44c83beb6de177d2ff13d3e80c5a7e7af8d67bf3c5909fdcfd4f01779ce"
+}

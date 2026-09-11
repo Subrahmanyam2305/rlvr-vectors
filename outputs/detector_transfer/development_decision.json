@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-09-10T11:11:58.534208+00:00",
+  "status": "development_only",
+  "passes_advance_rule": false,
+  "results": {
+    "baseline": {
+      "correct": 46,
+      "total": 100,
+      "accuracy": 46.0,
+      "wilson_ci": [
+        36.6,
+        55.7
+      ]
+    },
+    "svd": {
+      "correct": 22,
+      "total": 100,
+      "accuracy": 22.0,
+      "wilson_ci": [
+        15.0,
+        31.1
+      ]
+    },
+    "random": {
+      "correct": 21,
+      "total": 100,
+      "accuracy": 21.0,
+      "wilson_ci": [
+        14.2,
+        30.0
+      ]
+    },
+    "math_basis": {
+      "correct": 22,
+      "total": 100,
+      "accuracy": 22.0,
+      "wilson_ci": [
+        15.0,
+        31.1
+      ]
+    }
+  },
+  "comparisons_descriptive_only": {
+    "svd_vs_baseline": {
+      "lost": 28,
+      "gained": 4,
+      "p_value": 1.9301194697618484e-05,
+      "mean_diff_pp": -24.0,
+      "ci_low_pp": -34.0,
+      "ci_high_pp": -14.0
+    },
+    "svd_vs_random": {
+      "lost": 5,
+      "gained": 6,
+      "p_value": 1.0,
+      "mean_diff_pp": 1.0,
+      "ci_low_pp": -6.0,
+      "ci_high_pp": 8.0
+    },
+    "svd_vs_math_basis": {
+      "lost": 4,
+      "gained": 4,
+      "p_value": 1.0,
+      "mean_diff_pp": 0.0,
+      "ci_low_pp": -6.0,
+      "ci_high_pp": 5.0
+    }
+  },
+  "regraded_responses": 400,
+  "reserve_was_not_evaluated": true,
+  "fit_sha256": {
+    "svd": "9171a91a636df1a84cffc7d423297fd059cd8a3033da7bc050cfee973de645f1",
+    "random": "8131df5079634ff073036aa2e03f371c6ed53c06950cd5376c775edfac620b53",
+    "math_basis": "995e1b0dec185d8ed1f5ae826f1014025503756009bee257c59c3ce719c1ca2d"
+  },
+  "raw_response_sha256": {
+    "svd": "fa12042f052de41b99cf2129530d8a3dbaf3bd608f060075f8e8f0d72a1df04c",
+    "random": "42ff76fb89ef422d09d91f76c213c35a712965c2b4476f9a0d6555aebbd937b5",
+    "math_basis": "714720aa78627a735117854cb3ea1a49ebc163d58f0d479c2a75f1d62f5ee82e"
+  },
+  "development_lock_sha256": "9f3819d29e2563d4a1424c66edc5447676d3686a9af699a3b2490c6423cc866a"
+}

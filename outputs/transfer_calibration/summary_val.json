@@ -1,0 +1,80 @@
+{
+  "split": "val",
+  "backend": "transformers",
+  "status": "development_only",
+  "results": {
+    "baseline": {
+      "correct": 20,
+      "total": 50,
+      "accuracy": 40.0,
+      "wilson_ci": [
+        27.6,
+        53.8
+      ],
+      "boxed_rate": 0.84,
+      "token_limit_rate": 0.16
+    },
+    "svd": {
+      "correct": 23,
+      "total": 50,
+      "accuracy": 46.0,
+      "wilson_ci": [
+        33.0,
+        59.6
+      ],
+      "boxed_rate": 0.78,
+      "token_limit_rate": 0.2
+    },
+    "random": {
+      "correct": 21,
+      "total": 50,
+      "accuracy": 42.0,
+      "wilson_ci": [
+        29.4,
+        55.8
+      ],
+      "boxed_rate": 0.76,
+      "token_limit_rate": 0.24
+    },
+    "fixed": {
+      "correct": 20,
+      "total": 50,
+      "accuracy": 40.0,
+      "wilson_ci": [
+        27.6,
+        53.8
+      ],
+      "boxed_rate": 0.78,
+      "token_limit_rate": 0.22
+    }
+  },
+  "comparisons": {
+    "svd_vs_baseline": {
+      "lost": 2,
+      "gained": 5,
+      "p_value": 0.453125,
+      "mean_diff_pp": 6.0,
+      "ci_low_pp": -4.0,
+      "ci_high_pp": 16.0,
+      "holm_p_value": 0.90625
+    },
+    "svd_vs_random": {
+      "lost": 3,
+      "gained": 5,
+      "p_value": 0.7265625,
+      "mean_diff_pp": 4.0,
+      "ci_low_pp": -8.0,
+      "ci_high_pp": 14.0,
+      "holm_p_value": 0.90625
+    },
+    "svd_vs_fixed": {
+      "lost": 3,
+      "gained": 6,
+      "p_value": 0.5078125,
+      "mean_diff_pp": 6.0,
+      "ci_low_pp": -6.0,
+      "ci_high_pp": 18.0
+    }
+  },
+  "passes_development_rule": true
+}
