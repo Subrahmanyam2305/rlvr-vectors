@@ -1,0 +1,90 @@
+\section{Problem Formulation}
+
+\subsection{Setup}
+
+Consider two language models sharing the same architecture:
+\begin{itemize}
+\item \textbf{Source base model} with eligible parameter matrices $\{W_l^{\src}\}_{l=1}^{M}$
+\item \textbf{RLVR-trained model} with corresponding matrices $\{W_l^{\rlvr}\}_{l=1}^{M}$, obtained by applying RLVR to the source base
+\end{itemize}
+
+The weight delta for matrix $l$ is:
+\begin{equation}
+\Delta W_l = W_l^{\rlvr} - W_l^{\src}
+\end{equation}
+
+We also have a \textbf{target model} with corresponding matrices $\{W_l^{\tgt}\}$ (different weights but the same architecture) to which we wish to transfer the update.
+
+\subsection{Spectral Decomposition}
+
+Applying SVD to each weight delta:
+\begin{equation}
+\Delta W_l = U_l \Sigma_l V_l^\top = \sum_{i=1}^{r_l} \sigma_{l,i}\, u_{l,i}\, v_{l,i}^\top
+\end{equation}
+where $\sigma_{l,1} \geq \sigma_{l,2} \geq \cdots$ are the singular values, $u_{l,i}$ are left singular vectors (output directions), and $v_{l,i}$ are right singular vectors (input directions).
+
+The \textbf{rank-1 fraction} for matrix $l$ is:
+\begin{equation}
+\rho_l = \frac{\sigma_{l,1}^2}{\sum_i \sigma_{l,i}^2} = \frac{\sigma_{l,1}^2}{\|\Delta W_l\|_F^2}
+\end{equation}
+
+\subsection{Transfer Objective}
+
+Given the rank-$k$ approximation $\Delta \hat{W}_l = \sum_{i=1}^{k} \sigma_{l,i}\, u_{l,i}\, v_{l,i}^\top$, the weight-space transfer operation applies:
+\begin{equation}
+W_l^{\mathrm{transfer}} = W_l^{\tgt} + \alpha\, \Delta \hat{W}_l
+\end{equation}
+where $\alpha$ is a scaling hyperparameter. The goal is to improve reasoning performance of the target model through this modification.
+
+\section{Algebraic Lens: Low-Rank Forward Identity}
+
+\subsection{Proposition}
+
+\begin{proposition}[Rank-1 weight modification as input-conditional activation steering]\label{prop:rank1}
+For any linear layer with rank-1 weight modification $\Delta W_l = \sigma_1 u v^\top$, the modified layer output on input $x$ satisfies
+\begin{equation}
+y^{\mathrm{new}} = y^{\mathrm{old}} + \sigma_1 (v^\top x)\, u
+\end{equation}
+where $y^{\mathrm{old}} = W_l x$. This is equivalent to adding an activation steering term with steering direction $u$ (fixed, input-independent) and steering magnitude $\sigma_1 (v^\top x)$ (input-dependent, gated by alignment with $v$).
+\end{proposition}
+
+\begin{proof}
+Direct computation:
+\begin{align}
+y^{\mathrm{new}} &= (W_l + \sigma_1 u v^\top) x = W_l x + \sigma_1 u (v^\top x) \nonumber\\
+&= y^{\mathrm{old}} + \sigma_1 (v^\top x)\, u,
+\end{align}
+where the last step uses $v^\top x \in \mathbb{R}$.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig1_proposition_schematic.png}
+\caption{Rank-1 weight update decomposed as input-conditional activation steering. The input detector $v$ gates the steering direction $u$ via the scalar $v^\top x$.}
+\label{fig:schematic}
+\end{figure*}
+
+\textbf{Scope.} This identity applies to a single linear projection in isolation. The primary cross-model experiments derive vectors from 56 \code{o\_proj} and \code{down\_proj} matrices, combine them per block, and inject the results at the post-block residual stream. SVD residual steering is therefore a \emph{heuristic motivated by} Proposition~\ref{prop:rank1}, not equivalent to it.
+
+\subsection{Interpretation}
+
+Proposition~\ref{prop:rank1} reveals that rank-1 weight modification implements a specific form of activation steering with an important structural property: the steering is \textbf{conditional on the input}. The scalar $g(x) = v^\top x$ acts as a gating function (Fig.~\ref{fig:schematic}):
+\begin{itemize}
+\item When $g(x) \gg 0$: strong forward steering in direction $u$
+\item When $g(x) \approx 0$: no steering applied (input not ``recognized'')
+\item When $g(x) \ll 0$: reverse steering in direction $-u$
+\end{itemize}
+
+Intuitively, $v$ acts as a \textbf{learned input detector}. It measures how strongly the current input aligns with $v$, and this value controls how much of the direction $u$ is added to the output. However, our experiments do not show that $v$ detects reasoning specifically; it may also capture general activation statistics.
+
+\subsection{Cross-Model Transfer: A Gate-Mismatch Hypothesis}
+
+\begin{hypothesis}[Gate Mismatch]\label{hyp:gate}
+If the goal is to reproduce the source model's local rank-1 perturbation in the target, a sufficient local condition is
+\begin{equation}
+v^\top x^{\tgt} \approx v^\top x^{\src}
+\end{equation}
+for typical inputs representing the same mathematical problems processed by source and target models respectively. When this condition fails, the local steering coefficient differs between models.
+\end{hypothesis}
+
+This condition is neither necessary nor sufficient for behavioral transfer: scaling may compensate for different gates, while equal gates do not ensure that $u$ has the same functional effect or that downstream layers respond similarly. We therefore test gate mismatch as one possible factor rather than as a complete explanation.

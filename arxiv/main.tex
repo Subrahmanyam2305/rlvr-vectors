@@ -1,0 +1,51 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{hypothesis}{Hypothesis}
+
+\newcommand{\src}{\mathrm{src}}
+\newcommand{\tgt}{\mathrm{tgt}}
+\newcommand{\rlvr}{\mathrm{rlvr}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{From Weight Deltas to Steering Vectors:\\
+An Empirical Study of Cross-Model RLVR Transfer}
+
+\author{
+\IEEEauthorblockN{Subrahmanyam Arunachalam}
+\IEEEauthorblockA{Texas A\&M University}
+\and
+\IEEEauthorblockN{Karthik Ragunath Ananda Kumar}
+\IEEEauthorblockA{University of Texas at Dallas}
+}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/discussion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendices
+\input{sections/appendix}
+
+\end{document}

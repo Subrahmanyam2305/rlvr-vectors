@@ -1,0 +1,120 @@
+\section{Empirical Analysis}
+
+\subsection{Experimental Setup}
+
+\textbf{Models.} We use:
+\begin{itemize}
+\item Source base: Qwen2.5-Math-1.5B
+\item Source RLVR: One-Shot-RLVR-Qwen2.5-Math-1.5B (trained on a single problem with RLVR~\cite{wang2025oneshot})
+\item Target: Qwen2.5-1.5B-Instruct (same architecture, different training)
+\end{itemize}
+
+\textbf{Evaluation.} We measure symbolic-equivalence accuracy on MATH500~\cite{hendrycks2021math} using greedy decoding, \code{max\_new\_tokens=1024}, batch size 1, and \code{math-verify} for answer equivalence. We use two-sided exact McNemar tests for paired correctness and paired bootstrap intervals (10,000 resamples, seed 42) for accuracy differences.
+
+\textbf{Data splits.} The canonical evaluation uses three disjoint partitions of MATH500 (Fig.~\ref{fig:protocol}):
+\begin{itemize}
+\item \textbf{Calibration} (problems 450--499, $n=50$): orient SVD vector signs and compute mean-difference vectors
+\item \textbf{Validation} (problems 400--449, $n=50$): select steering strength $\alpha$ and layer count $K$
+\item \textbf{Test} (problems 0--399, $n=400$): single final evaluation per method; reported in all main tables
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figA4_protocol.png}
+\caption{MATH500 data split protocol. Calibration, validation, and test partitions are fully disjoint.}
+\label{fig:protocol}
+\end{figure*}
+
+\textbf{Methodology.} For each parameter matrix $l$, we extract $u_l, \sigma_l, v_l$ from $\mathrm{SVD}(\Delta W_l)$. We collect input activations $x_l$ on calibration problems from both source and target models, computing $v_l^\top x_l^{\src}$ and $v_l^\top x_l^{\tgt}$.
+
+\textbf{Sign disambiguation.} SVD singular vectors have an inherent sign ambiguity: $(u, v)$ and $(-u, -v)$ represent the same weight delta. For steering purposes, discarding $v$ makes the sign of $u$ undetermined. We resolve this using \textbf{source-gate orientation}: for each projection $m$ in layer $l$, we orient $u_{l,m}$ using calibration activations from the source base model:
+\begin{equation}\label{eq:orient}
+\tilde{u}_{l,m} = \operatorname{sign}\!\left(\mathbb{E}[v_{l,m}^\top x_{\src}]\right) u_{l,m}
+\end{equation}
+This orientation is applied to each $u_{l,m}$ \textbf{individually before combining} across projections. It requires a single calibration pass on the source base model (not the RLVR model). We compare this to a weight-only orientation rule (largest-magnitude coordinate positive, no data required) and a mean-difference orientation (requires both source base and RLVR inference) in ablation experiments.
+
+\subsection{Spectral Concentration}
+
+Across 198 parameter matrices (196 within 28 transformer blocks, plus the embedding and language-model head):
+\begin{itemize}
+\item Mean rank-1 fraction: $\bar{\rho} = 0.258$ (shape-matched i.i.d.\ Gaussian references have means of $\approx 0.001$--$0.007$, giving ratios of \textbf{39--173$\times$} depending on matrix shape)
+\item Maximum: $\rho_{\max} = 0.871$ (attention V-projection in layer 27)
+\item Matrices with $\rho > 0.3$: 57/198 (29\%)
+\end{itemize}
+
+These spectral statistics establish concentration relative to an isotropic Gaussian reference, not that the dominant component uniquely encodes reasoning or that such concentration is specific to RLVR. Comparisons with other fine-tuning deltas remain future work.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig2_spectral_concentration.png}
+\caption{Spectral concentration by matrix type. Violin/box plots show rank-1 fraction distributions across 28 transformer blocks. Red diamonds mark the median of shape-matched i.i.d.\ Gaussian null references.}
+\label{fig:spectral}
+\end{figure*}
+
+\subsection{Gating Signal Analysis}
+
+We measure gate statistics across the 56 \code{o\_proj} and \code{down\_proj} parameter matrices where both SVD and calibration activations are available. We collect per-problem mean gate values using the same 50 calibration problems on both source and target models (prompt tokens only), giving \textbf{paired} per-problem statistics (Table~\ref{tab:gate}, Fig.~\ref{fig:gatescatter}).
+
+\begin{table}[t]
+\centering
+\caption{Gate statistics across 56 \code{o\_proj}/\code{down\_proj} matrices (50 paired calibration problems, prompt tokens only).}
+\label{tab:gate}
+\begin{tabular}{p{5.6cm}r}
+\toprule
+Metric & Value \\
+\midrule
+Unweighted mean of $\mathbb{E}_{p}|g^{\tgt}_{l,p}| \,/\, \mathbb{E}_{p}|g^{\src}_{l,p}|$ & \textbf{0.456} \\
+Median ratio & 0.415 \\
+Fraction of projections with ratio $< 0.5$ & 66.1\% \\
+Mean paired prompt-level sign agreement & \textbf{88.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_gate_scatter.png}
+\caption{Source vs.\ target gate magnitudes on log scale. Each point is one projection's mean $|v^\top x|$ across calibration problems. The red line shows the mean attenuation factor (0.456); the shaded region highlights the systematic shortfall in target gate magnitudes.}
+\label{fig:gatescatter}
+\end{figure}
+
+Generation-time gate statistics are computed separately as an unpaired distribution (generated sequences differ between models).
+
+\subsection{Weight Transfer vs.\ Activation Steering}
+
+The clean comparison appears in Table~\ref{tab:main} (Section~\ref{sec:clean}). Full weight transfer on the 56 \code{o\_proj}/\code{down\_proj} matrices scores 47.75\%, a +1.50\,pp change from baseline (paired 95\% CI [$-2.50$, 5.50], McNemar $p=0.539$). Because weight transfer, SVD residual steering, and mean-difference steering differ in intervention rank, location, normalization, and conditioning, their accuracies should not be interpreted as a controlled test of Proposition~\ref{prop:rank1}.
+
+\section{SVD-Derived Activation Steering}
+
+\subsection{Method}
+
+Our analysis suggests a natural approach: extract the steering component $u_l$ from the RLVR weight delta and apply it directly as an activation steering vector, bypassing the gating mechanism $v^\top x$.
+
+For each transformer block $l$, we:
+\begin{enumerate}
+\item Compute $\Delta W_{l,m}$ for projection $m \in \{\code{o\_proj}, \code{down\_proj}\}$
+\item Extract the dominant left singular vector $u_{l,m}$ and singular value $\sigma_{l,m}$ from each
+\item Resolve sign ambiguity by orienting each $u_{l,m}$ individually using~\eqref{eq:orient} on source base model calibration inputs (``source-gate orientation''; requires one calibration pass on the source base model)
+\item Combine into a per-block steering vector: $s_l = \frac{\sum_m \sigma_{l,m} \tilde{u}_{l,m}}{\|\sum_m \sigma_{l,m} \tilde{u}_{l,m}\|}$
+\item At inference, apply to the residual stream after transformer block $l$:
+\begin{equation}
+h_l' = h_l + \alpha\, w_l\, s_l
+\end{equation}
+\end{enumerate}
+where $w_l = \sigma_l / \sigma_{\max}$ is the normalized importance weight, and $\sigma_l = \sum_m \sigma_{l,m}$.
+
+\textbf{Sign ambiguity note.} Each $u_{l,m}$ must be individually oriented \emph{before} summation, since $(u, v)$ and $(-u, -v)$ represent identical weight deltas---discarding $v$ leaves $u$'s sign undetermined. Steps 1--2 require only the weight delta; step 3 requires one calibration pass on the source base model only (not the RLVR model). We compare this to a weight-only rule (no calibration) and to mean-difference orientation in ablation experiments.
+
+\subsection{Variants}
+
+\textbf{Sigma-weighted (full).} Apply to all $L$ blocks with importance weighting $w_l$.
+
+\textbf{Top-$K$ sparse.} Apply only to the $K$ blocks with largest $\sigma_l$, reducing interference from low-importance blocks. $K$ is selected on the validation split.
+
+\subsection{Comparison with Mean-Difference Steering}
+
+Standard mean-difference steering computes:
+\begin{equation}
+s_l^{\mathrm{diff}} = \mathbb{E}_{x \sim \mathcal{D}}[h_l^{\rlvr}(x)] - \mathbb{E}_{x \sim \mathcal{D}}[h_l^{\src}(x)]
+\end{equation}
+This requires running inference on \emph{both} the source base and RLVR models on calibration data. Our SVD approach requires the weight delta $\Delta W_l = W^{\rlvr}_l - W^{\src}_l$ plus a single calibration pass for sign orientation (vs.\ two full forward passes for mean-diff). Both methods need calibration data; SVD requires less computation from it.

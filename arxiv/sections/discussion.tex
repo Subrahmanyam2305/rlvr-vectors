@@ -1,0 +1,146 @@
+\section{Experiments}
+
+\subsection{Clean Disjoint Evaluation}\label{sec:clean}
+
+Table~\ref{tab:main} reports primary results on the disjoint TEST partition ($n=400$, problems 0--399). Hyperparameters were selected on a separate VAL partition ($n=50$, problems 400--449). The baseline is unmodified Qwen2.5-1.5B-Instruct.
+
+\begin{table*}[t]
+\centering
+\caption{Primary results on the disjoint TEST partition ($n=400$). None of the observed improvements reaches conventional significance, and every paired bootstrap interval includes zero.}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Method & Accuracy & $\Delta$ vs.\ baseline & Paired $\Delta$ 95\% CI & McNemar $p$ \\
+\midrule
+Baseline & 46.25\% & --- & --- & --- \\
+Weight transfer (\code{o\_proj} + \code{down\_proj}) & 47.75\% & +1.50\,pp & [$-2.50$, 5.50] & 0.539 \\
+SVD full ($\alpha=1.5$) & 47.50\% & +1.25\,pp & [$-3.50$, 5.75] & 0.672 \\
+SVD top-5 ($\alpha=1.5$, $K=5$) & 48.50\% & +2.25\,pp & [$-1.50$, 6.00] & 0.298 \\
+Mean-difference ($\alpha=0.01$) & \textbf{49.75\%} & \textbf{+3.50\,pp} & [$-0.75$, 7.75] & 0.125 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Item-level predictions sufficient to reproduce these statistics are included in the released artifacts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_primary_forest.png}
+\caption{Forest plot of primary results (Table~\ref{tab:main}). Point estimates with paired 95\% bootstrap confidence intervals. All intervals include zero.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Interpretation}
+
+\textbf{Directional, not confirmatory, evidence.} Both SVD configurations move accuracy in a positive direction (Fig.~\ref{fig:forest}), but the data are compatible with no effect. We therefore do not claim that SVD steering reliably improves the target model.
+
+\textbf{Mean-difference is the stronger baseline in this experiment.} It has the largest observed effect (+3.50\,pp), although that result is also non-significant. This suggests that a calibration-derived residual direction may retain information not captured by the leading singular directions, but replication is required.
+
+\textbf{Top-$K$ selection remains unresolved.} Top-5 and top-20 tied on the 50-example validation split. Python's deterministic first-maximum tie-break selected $K=5$. The test result does not establish that singular values are a generally useful causal importance ranking.
+
+\textbf{Small-sample selection bias.} During method development, tuning and evaluation on the same 50 examples produced apparent gains of +8 to +14\,pp (Appendix~\ref{app:pilot}). Under the disjoint protocol, those estimates fall to +1.25 to +3.50\,pp. We retain the earlier sweeps in Appendix~\ref{app:pilot} as a cautionary record, not as evidence for the method.
+
+\subsection{Practical Comparison}
+
+\begin{table}[t]
+\centering
+\caption{Practical comparison of steering constructions.}
+\label{tab:practical}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+Property & Mean-diff & SVD-derived \\
+\midrule
+Source inference for vectors & Source base + RLVR & Source base only \\
+Calibration data & Yes & Yes (sign orientation) \\
+Construction & Difference of residual means & SVD of weight deltas \\
+Structural provenance & Activation-derived & Traceable to matrices and singular components \\
+Layer weighting & Uniform & Singular-value \\
+Clean test accuracy & \textbf{49.75\%} & \textbf{48.50\%} \\
+Evidence of improvement & Non-significant & Non-significant \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The SVD construction (Table~\ref{tab:practical}) is structurally easier to trace back to particular matrices and singular components, but this does not by itself make the directions semantically interpretable. Alpha robustness is left unranked because a canonical comparison has not yet been run.
+
+\section{Gate Mediation Experiment}
+
+To test whether coarse gate summaries contribute to transfer behavior, we keep steering directions, singular values, and projection locations fixed while varying the gate construction across seven conditions. Expected amplitude is approximately matched using calibration-set mean $|\sigma g|$. The shuffled condition uses the same source prompt-average values as \code{src\_replay}, permuted across problems, making \code{src\_replay} versus \code{shuffled} the cleanest contrast in this experiment.
+
+\begin{table*}[t]
+\centering
+\caption{Gate mediation results on TEST ($n=400$). The natural condition's $\alpha$ was selected on VAL and then held fixed across gate conditions after calibration-based amplitude scaling.}
+\label{tab:mediation}
+\begin{tabular}{llcc}
+\toprule
+Condition & Gate used & Accuracy & $\Delta$ vs.\ baseline \\
+\midrule
+Baseline & --- & 46.25\% & --- \\
+Natural & $v^\top x_{\tgt}$ (rank-1 projection-equivalent gate) & 49.25\% & +3.00\,pp \\
+Magnitude-corrected & $(v^\top x_{\tgt})\, c_l$ & 48.50\% & +2.25\,pp \\
+Global-constant src mean & $\mathbb{E}[v^\top x_{\src}]$ & 48.50\% & +2.25\,pp \\
+Per-problem src oracle & source prompt-average gate for problem $i$ & 47.00\% & +0.75\,pp \\
+Shuffled src oracle & source prompt-average gate for problem $\mathrm{perm}(i)$ & 47.25\% & +1.00\,pp \\
+Global-constant src RMS & $\mathrm{rms}(v^\top x_{\src})$ & 46.50\% & +0.25\,pp \\
+Negated & $-(v^\top x_{\tgt})$ & 45.75\% & $-0.50$\,pp \\
+Mean-difference reference ($\alpha=0.05$) & Residual-stream vector & 50.50\% & +4.25\,pp \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Interpretation.} The key contrast in Table~\ref{tab:mediation} is \code{src\_replay} (47.00\%) versus \code{shuffled} (47.25\%). A direct paired exact McNemar test gives $p=1.0$, providing no evidence that matching source prompt-average gates to the corresponding problem helps relative to permuting those same values. This contrast uses one scalar per active projection per problem, held constant during generation; it does not replay token-level source trajectories. The differences among the remaining conditions are also non-significant relative to baseline. The mean-difference reference uses $\alpha=0.05$ rather than the main table's validation-selected $\alpha=0.01$ and is included only for context, not cross-table comparison. Causal claims are limited to the coarse gate summaries and 15-block rank-1 intervention tested here.
+
+We also ran random-direction, random-sign, wrong-layer, and random-layer controls under an earlier 512-token generation protocol. Because that protocol produced a materially different baseline from the canonical 1024-token evaluation, those controls are excluded from the paper's evidentiary tables and must be rerun before supporting structural or layer-ranking claims.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_mediation_forest.png}
+\caption{Forest plot of gate mediation results (Table~\ref{tab:mediation}). The red-highlighted pair (src oracle vs.\ shuffled) is the cleanest contrast; their indistinguishability limits the explanatory power of coarse gate statistics.}
+\label{fig:mediation}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Why Does the Gating Mechanism Degrade?}
+
+The coefficient $v^\top x$ changes when the same vector is applied to target-model activations. Possible contributors include:
+\begin{enumerate}
+\item \textbf{Representation divergence:} Different training curricula can produce different activation statistics, even for architecturally identical models
+\item \textbf{Coupled input and output directions:} A rank-1 update jointly specifies both $v$ and $u$
+\item \textbf{Non-linear accumulation:} Perturbations at earlier projections alter the inputs seen by later projections
+\end{enumerate}
+
+One useful working hypothesis is that RLVR couples \textbf{what to change} with \textbf{when to express the change}: $u$ specifies a local output direction, while $v$ responds to the source model's internal representation of the current input. If the target organizes similar inputs differently, the same $v$ can produce a different coefficient even before downstream effects are considered. Our measured gate shifts (Fig.~\ref{fig:gateblock}) are compatible with this picture, but they do not show that $v$ specifically detects inputs that benefit from reasoning.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figA2_gate_by_block.png}
+\caption{Gate attenuation ratio and sign agreement by transformer block. Blocks with low sign agreement (red bars) are potential sources of destructive interference during cross-model transfer.}
+\label{fig:gateblock}
+\end{figure}
+
+The mediation experiment further shows that the simple version of this explanation is incomplete: replacing target gates with problem-matched source prompt averages does not help relative to shuffling those averages. A complete analysis would require token-aligned replay, matched interventions at identical projections, and measurements of how target downstream layers respond to each perturbation.
+
+\subsection{Implications for Model Merging}
+
+The local identity also applies algebraically to low-rank adapters and task vectors~\cite{ilharco2023task}. Whether gate mismatch materially affects those methods is unknown; experiments on model merging and representation alignment are future work.
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item \textbf{Scale:} Experiments are on 1.5B-parameter models within the Qwen2.5 family; larger models and cross-family transfer (e.g., Llama $\rightarrow$ Qwen) remain unexplored
+\item \textbf{Statistical power:} The $n=400$ results are directionally positive but non-significant, and their paired intervals include zero
+\item \textbf{Single RLVR source:} We use one RLVR-trained model; results may vary with different training examples, seeds, or RLVR algorithms
+\item \textbf{Evaluation coverage:} MATH500 tests mathematical reasoning specifically; it is unclear whether gains reflect general reasoning improvement or math-domain formatting behavior
+\item \textbf{Control coverage:} Random and layer-permutation controls must be rerun under the canonical generation protocol
+\item \textbf{Gating hypothesis incompleteness:} Prompt-average source replay and shuffled replay are indistinguishable, and token-level source trajectories remain untested
+\end{itemize}
+
+\section{Conclusion}
+
+We study a local algebraic connection between rank-1 weight updates and input-dependent activation additions. For one RLVR checkpoint, weight deltas are substantially more rank-concentrated than shape-matched i.i.d.\ Gaussian matrices. Across 56 projections, target prompt-level gate magnitudes average 45.6\% of source magnitudes, with a 12.0\% mean sign-disagreement rate over projection-problem comparisons.
+
+Clean $n=400$ evaluation shows modest directional differences: SVD top-5 changes accuracy by +2.25\,pp and mean-difference steering by +3.50\,pp over the 46.25\% baseline, with McNemar $p$-values of 0.298 and 0.125. Neither result establishes an improvement. Replacing target gates with matched source prompt-average gates also does not outperform shuffled replay (47.0\% vs.\ 47.25\%, direct $p=1.0$).
+
+SVD-derived steering extracts left singular directions from weight deltas, orients them with one source-base calibration pass, and applies weighted combinations to the target residual stream. The most defensible contribution is an exploratory framework: an algebraic lens on low-rank updates, a careful account of sign ambiguity, and a clean evaluation with item-level paired statistics. Establishing a reliable transfer method will require canonical null controls, independent RLVR runs, additional targets, and broader benchmarks.

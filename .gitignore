@@ -25,3 +25,10 @@ outputs/rank4_vectors.pt
 # Logs
 outputs/*_log.txt
 *.log
+
+# arXiv build artifacts
+arxiv/preview/
+arxiv/*.aux
+arxiv/*.out
+arxiv/*.log
+arxiv-submission.zip

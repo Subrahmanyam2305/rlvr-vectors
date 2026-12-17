@@ -1,0 +1,126 @@
+\section{Detailed Spectral Analysis}\label{app:spectral}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figA3_val_curves.png}
+\caption{Exploratory alpha and top-$K$ sweeps ($n=50$, same data for tuning and evaluation; Appendix~\ref{app:pilot}). These curves motivated hyperparameter ranges for the clean disjoint protocol but are not evidence for the method.}
+\label{fig:sweeps}
+\end{figure*}
+
+The rank-1 fraction distribution across 198 parameter matrices shows substantial heterogeneity. Attention V-projections have the highest mean concentration in this checkpoint (mean $\rho \approx 0.42$), followed by K- and O-projections. MLP matrices have lower concentration but remain above the shape-matched i.i.d.\ Gaussian reference. This comparison does not establish that the structure is specific to RLVR; realistic fine-tuning-delta controls remain future work.
+
+The top 5 parameter matrices by rank-1 fraction are all attention projections:
+\begin{enumerate}
+\item \code{layers.27.self\_attn.v\_proj} --- $\rho = 0.871$
+\item \code{layers.17.self\_attn.k\_proj} --- $\rho = 0.650$
+\item \code{layers.17.self\_attn.o\_proj} --- $\rho = 0.606$
+\item \code{layers.17.self\_attn.v\_proj} --- $\rho = 0.601$
+\item \code{layers.26.self\_attn.v\_proj} --- $\rho = 0.594$
+\end{enumerate}
+These values are computed across 198 parameter matrices (196 with \code{layer\_idx} $\geq 0$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\columnwidth]{figA1_heatmap.png}
+\caption{Block-by-projection heatmap of rank-1 fraction. Attention V- and K-projections in later layers show the strongest spectral concentration.}
+\label{fig:heatmap}
+\end{figure}
+
+\section{Clean Evaluation Artifacts}\label{app:artifacts}
+
+The primary results in Table~\ref{tab:main} use:
+\begin{itemize}
+\item Calibration: MATH500 problems 450--499
+\item Validation: problems 400--449
+\item Test: problems 0--399
+\item Greedy decoding with \code{max\_new\_tokens=1024} and batch size 1
+\item Symbolic answer equivalence through \code{math-verify}
+\end{itemize}
+Canonical item-level artifacts (included in the repository) record predictions and per-item correctness for each condition, enabling exact McNemar tests. Only these artifacts are used for the primary behavioral results.
+
+\section{Pilot Experiments Excluded from Main Claims}\label{app:pilot}
+
+The experiments in this appendix were conducted during method development with earlier evaluators or with calibration and evaluation overlap. They are documented for transparency but are not used as evidence in the main paper.
+
+\subsection{Same-Model Rank-1 Reconstruction}
+
+On the first 100 MATH500 problems, using the earlier evaluator (Table~\ref{tab:recon}), rank-1 reconstruction recovers $\frac{65-34}{72-34}=81.6\%$ of the measured improvement on that subset. The result should be rerun with the canonical evaluator before being treated as confirmatory.
+
+\begin{table}[h]
+\centering
+\caption{Same-model rank-1 reconstruction ($n=100$, earlier evaluator).}
+\label{tab:recon}
+\begin{tabular}{lc}
+\toprule
+Method & Accuracy \\
+\midrule
+Source base (Qwen2.5-Math-1.5B) & 34\% \\
++ rank-1 weight reconstruction ($\alpha=1.0$) & 65\% \\
+Full RLVR model & 72\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Recalibrated Weight Transfer}
+
+On a 50-problem development subset (Table~\ref{tab:recal}). Calibration and evaluation overlapped, so these values serve only as motivation for the clean gate-mediation experiment.
+
+\begin{table}[h]
+\centering
+\caption{Recalibrated weight transfer ($n=50$, overlapping calibration).}
+\label{tab:recal}
+\begin{tabular}{lc}
+\toprule
+Method & Accuracy \\
+\midrule
+Subset baseline & 46\% \\
+Per-layer gate scaling & 50\% \\
+Target-direction replacement & 42\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exploratory Alpha Sweeps}
+
+Table~\ref{tab:sweeps} lists exploratory sweeps. The steering sweeps use problems 0--49 for both method development and evaluation and are not evidence for the final method.
+
+\begin{table}[h]
+\centering
+\caption{Exploratory alpha sweeps (same data for tuning and evaluation).}
+\label{tab:sweeps}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\multicolumn{6}{l}{\textit{Weight transfer ($n=100$)}} \\
+$\alpha$ & 0.5 & 1.0 & 1.5 & 2.0 & \\
+Acc. & 44\% & 47\% & 49\% & 50\% & \\
+\midrule
+\multicolumn{6}{l}{\textit{SVD steering, residual ($n=50$)}} \\
+$\alpha$ & 0.5 & 1.0 & 2.0 & 3.0 & 5.0 \\
+Acc. & 54\% & 50\% & 48\% & 52\% & 24\% \\
+\midrule
+\multicolumn{6}{l}{\textit{Mean-diff steering, residual ($n=50$)}} \\
+$\alpha$ & 0.02 & 0.05 & 0.1 & 0.2 & \\
+Acc. & 52\% & 60\% & 34\% & 0\% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Pilot Hook-Placement Comparison}\label{app:hook}
+
+An early pilot experiment suggested that hook placement materially affects results (Table~\ref{tab:hook}). Because this comparison used the exploratory protocol, it motivates a future matched-location ablation but does not establish that residual-stream injection is generally superior.
+
+\begin{table}[h]
+\centering
+\caption{Pilot hook-placement comparison (exploratory protocol).}
+\label{tab:hook}
+\begin{tabular}{lcc}
+\toprule
+Hook placement & Best acc. & Best $\Delta$ \\
+\midrule
+\code{o\_proj}/\code{down\_proj} output & 48\% & +2\,pp \\
+Residual stream (after block) & 54\% & +8\,pp \\
+\bottomrule
+\end{tabular}
+\end{table}

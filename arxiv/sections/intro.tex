@@ -1,0 +1,27 @@
+\section{Introduction}
+
+Large language models (LLMs) have demonstrated improved mathematical benchmark performance after Reinforcement Learning with Verifiable Rewards (RLVR)~\cite{deepseekr1,cui2025prime}. A striking observation from recent work~\cite{wang2025oneshot} is that dominant low-rank components of some RLVR weight deltas preserve much of the measured benchmark gain. This suggests an appealing geometric picture: at least for some checkpoints, a behaviorally important part of the update may lie along only a few directions. Whether those directions encode a portable ``reasoning skill,'' rather than checkpoint-specific structure, remains unresolved.
+
+This observation raises a natural question: \emph{Can we extract these reasoning directions and transplant them into other models?} If successful, this would enable ``reasoning injection'' without the computational cost of RL training for each target model.
+
+In this paper, we investigate this question through formal analysis and empirical study. Our contributions are:
+
+\begin{enumerate}
+\item \textbf{Spectral characterization:} Reproducing and extending the analysis of~\cite{wang2025oneshot}, we find substantial matrix-wise spectral concentration in one RLVR checkpoint. Across 198 parameter matrices---196 inside 28 transformer blocks plus the embedding and language-model head---the leading singular component contains a mean 25.8\% of weight-delta energy. Depending on matrix shape, this is 39--173$\times$ the leading-component fraction of shape-matched i.i.d.\ Gaussian matrices.
+
+\item \textbf{Low-rank forward identity:} We show that applying a rank-1 weight delta to a linear layer is equivalent to input-conditional activation steering (Proposition~\ref{prop:rank1}), where the steering magnitude depends on alignment between the input and a learned ``trigger direction.'' This is a local, per-layer identity; SVD-derived steering at the residual stream is a heuristic \emph{motivated by} this identity but is not equivalent to it.
+
+\item \textbf{Cross-model gate analysis:} We characterize prompt-level gate differences across 56 paired \code{o\_proj}/\code{down\_proj} projections. Target gate magnitudes average 45.6\% of source magnitudes (median 41.5\%), and the mean sign-disagreement rate across projection-problem pairs is 12.0\%. A controlled comparison of matched and shuffled source prompt-average gates finds no difference (47.0\% vs.\ 47.25\%; direct McNemar $p=1.0$), limiting the explanatory power of these coarse gate statistics.
+
+\item \textbf{SVD-derived steering evaluation:} We study a heuristic that orients left singular vectors using source-base calibration activations and applies their weighted combinations to the target residual stream. On the disjoint 400-problem evaluation partition, validation-selected top-5 steering yields a non-significant +2.25\,pp change ($p=0.298$). This is a directional result that motivates replication, not a confirmed improvement.
+\end{enumerate}
+
+\section{Related Work}
+
+\textbf{RLVR for reasoning.} DeepSeek-R1~\cite{deepseekr1} and subsequent work~\cite{cui2025prime,shao2024deepseekmath} demonstrated that reinforcement learning with verifiable rewards (correct/incorrect on math problems) can dramatically improve LLM reasoning. The One-Shot RLVR paper~\cite{wang2025oneshot} showed that even a single training problem suffices, and that the learned capability is spectrally concentrated in low-rank weight updates.
+
+\textbf{Model merging and weight interpolation.} Task arithmetic~\cite{ilharco2023task} and model merging techniques~\cite{yadav2023ties,wortsman2022soups} modify model weights by adding or interpolating weight deltas. These methods often work best when source and target share architecture and pretraining. Our work studies one local algebraic lens through which cross-model degradation can be analyzed.
+
+\textbf{Activation steering.} Representation engineering~\cite{zou2023repe} and steering vectors~\cite{turner2023actadd,li2023iti} modify model behavior by adding fixed vectors to internal activations during inference. These methods have been applied to control style, truthfulness, and task behavior. At an individual linear projection, a low-rank weight update can be written as an input-dependent activation addition. Our post-block intervention is only heuristically related to that exact identity.
+
+\textbf{Low-rank structure in fine-tuning.} LoRA~\cite{hu2022lora} exploits low-dimensional parameterizations of fine-tuning updates. We measure the spectral concentration of one RLVR checkpoint, but do not claim that its concentration is unique to RLVR without comparisons to realistic fine-tuning deltas.
